@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and verify distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check tag matches pyproject version
+        run: |
+          python - <<'PY'
+          import os, pathlib, tomllib
+          version = tomllib.loads(pathlib.Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          if version != tag:
+              raise SystemExit(f"Tag {tag!r} does not match pyproject version {version!r}")
+          print("Version OK:", version)
+          PY
+
+      - name: Install build tooling
+        run: python -m pip install --upgrade pip build twine
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Check distribution metadata
+        run: python -m twine check dist/*
+
+      - name: Install wheel and run smoke tests
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install dist/*.whl
+          /tmp/venv/bin/scopeproof --version
+          /tmp/venv/bin/scopeproof sources
+          /tmp/venv/bin/scopeproof demo --scenario nemesiis --out /tmp/demo-out
+          test -s /tmp/demo-out/report.json
+          test -s /tmp/demo-out/report.md
+          test -s /tmp/demo-out/report.html
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Package demo reports
+        run: |
+          mkdir -p release-assets
+          cd examples
+          zip -r ../release-assets/ScopeProof-demo-reports.zip nemesiis linux_web
+
+      - name: Extract release notes from CHANGELOG
+        run: |
+          NOTES_FILE="$RUNNER_TEMP/release-notes.md"
+          python - "$GITHUB_REF_NAME" "$NOTES_FILE" <<'PY'
+          import pathlib, re, sys
+          tag, out = sys.argv[1], sys.argv[2]
+          version = tag.lstrip("v")
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
+              text,
+              re.MULTILINE | re.DOTALL,
+          )
+          body = match.group(1).strip() if match else ""
+          pathlib.Path(out).write_text(body or "See CHANGELOG.md for details.", encoding="utf-8")
+          print(pathlib.Path(out).read_text(encoding="utf-8"))
+          PY
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/* release-assets/*.zip \
+            --title "ScopeProof $GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --verify-tag

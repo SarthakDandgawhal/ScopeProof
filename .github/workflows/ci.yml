@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package
+        run: python -m pip install --upgrade pip && pip install -e .
+
+      - name: Run test suite
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Smoke-test demos and CLI
+        run: |
+          python -m scopeproof --version
+          python -m scopeproof sources
+          python -m scopeproof demo --scenario nemesiis --out ci-out/nemesiis
+          python -m scopeproof demo --scenario linux_web --out ci-out/linux_web
+          python -m scopeproof demo --scenario nemesiis --json > /dev/null
+
+      - name: Verify report artifacts exist
+        run: |
+          test -s ci-out/nemesiis/report.json
+          test -s ci-out/nemesiis/report.md
+          test -s ci-out/nemesiis/report.html
+          test -s ci-out/linux_web/report.html
