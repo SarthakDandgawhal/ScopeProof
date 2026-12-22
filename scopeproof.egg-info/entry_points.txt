@@ -1,0 +1,2 @@
+[console_scripts]
+scopeproof = scopeproof.cli:main

@@ -1,0 +1,3281 @@
+{
+  "description": "Bundled offline seed catalog (subset of NVD/KEV/EPSS/Metasploit/Exploit-DB data for offline fallback).",
+  "cves": [
+    {
+      "id": "CVE-2026-142748",
+      "description": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+      "published": "2026-12-08",
+      "last_modified": "2026-12-17",
+      "status": "Analyzed",
+      "cvss": 9.8,
+      "severity": "CRITICAL",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "attack_vector": "NETWORK",
+      "cwe": [
+        "CWE-94"
+      ],
+      "configurations": [
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                  "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_11_26h1:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7423CCF1-A5B7-4C74-868B-A8F7C2ED2271"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                  "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.6.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A16AD2B0-2189-4E8E-B7FC-CE598CA1CB2D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "734112B3-1383-4BE3-8721-C0F84566B764"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "36B0E40A-84EF-4099-A395-75D6B8CDA196"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3EF7A75E-EE27-4AA7-8D84-9D696728A4CE"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_1607:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "61019899-D7AF-46E4-A72C-D189180F66AB"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "041FF8BA-0B12-4A1F-B4BF-9C4F33B7C1E7"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "DB79EE26-FC32-417D-A49C-A1A63165A968"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                  "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.7.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3EF7A75E-EE27-4AA7-8D84-9D696728A4CE"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_1809:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2E332666-2E03-468E-BC30-299816D6E8ED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                  "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2D3F18AF-84ED-473B-A8DF-65EB23C475AF"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_1809:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2E332666-2E03-468E-BC30-299816D6E8ED"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2F513002-D8C1-4D3A-9F79-4B52498F67E9"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4D8DC08D-A860-493A-8AA6-1AD4A0A511AD"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "DB79EE26-FC32-417D-A49C-A1A63165A968"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "821614DD-37DD-44E2-A8A4-FE8D23A33C3C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:3.5:-:*:*:*:*:*:*",
+                  "matchCriteriaId": "23317443-1968-4791-9F20-AD3B308A83D1"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "934D4E46-12C1-41DC-A28C-A2C430E965E4"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_21h2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2F513002-D8C1-4D3A-9F79-4B52498F67E9"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_22h2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4D8DC08D-A860-493A-8AA6-1AD4A0A511AD"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_11_24h2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A529CED5-0DF0-4203-85C0-894CAF37E159"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_11_25h2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "9CCAC090-0001-4ED9-897A-EB4500A39E7C"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_11_26h2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "99532A23-C809-4BE1-BB05-44EDA733F1C2"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "821614DD-37DD-44E2-A8A4-FE8D23A33C3C"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C2145B2C-E779-4CB3-8D0E-0786DD5A7EE1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "934D4E46-12C1-41DC-A28C-A2C430E965E4"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_11_26h1:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7423CCF1-A5B7-4C74-868B-A8F7C2ED2271"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:microsoft:.net_framework:4.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2D3F18AF-84ED-473B-A8DF-65EB23C475AF"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_10_1607:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "61019899-D7AF-46E4-A72C-D189180F66AB"
+                },
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "041FF8BA-0B12-4A1F-B4BF-9C4F33B7C1E7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:desigo_cc:8.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6E2DA6A8-9E5A-4C3A-9AE8-33A8840FE2A8"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:desigo_cc:9.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B0523BA7-CAAD-42E4-8EE0-EE126FF673A9"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:desigo_cc:10.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0D157EAC-A057-444A-BA8F-9442185A8138"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:sentron_powermanager:8.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "523BFE6E-7B61-4A05-AC2B-F3107E7019A3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:sentron_powermanager:9.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F17473C2-D71E-4C12-8FA4-36D8EED3A601"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:sentron_powermanager:10.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6BB4A1D9-2441-4757-9C6A-6E943F3A4981"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:sipass:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C60632FD-C0A8-42BD-91F5-0C692FDB8CDC"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:siport:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "538F4260-60CD-47C8-8E90-0E09953F1D7E"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:siveillance_video:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2A04A208-D305-4AE9-AEDB-DF089A2FDF88"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:comos_web:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3939E4D1-3D7A-4744-B2CA-38F9F8D6FCD9"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_braumat:8.2:update5:*:*:*:*:*:*",
+                  "matchCriteriaId": "9DF55BA1-F06B-4868-AC51-15ADC8BFED3C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_d7-sys:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "956493E4-1820-4E09-8120-3EC6AA5E81B8"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:9.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "8852CFC7-FE90-4654-9F85-9181884F948E"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:10.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "97E43F8F-78FC-4A06-A666-04062B7A0B40"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_s7-fail-safe_configuration_tool:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "32A4E93E-F5DF-4452-B1F4-72A3FEA2C9C7"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_sistar:8.2:update5:*:*:*:*:*:*",
+                  "matchCriteriaId": "173F36F4-23F4-4650-805F-25A9032AF64A"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_step_7_safety:20:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "EB9AFB0A-C65A-40D9-AABE-1832510F408C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc:7.5:sp2_update22:*:*:*:*:*:*",
+                  "matchCriteriaId": "231E74A8-641A-4E1F-8828-CC1166459C33"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc:8.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E57C7724-EEDA-4F6E-8634-65B10C3319A2"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc:8.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "ABC23ACA-D3EB-415B-BCF0-F641BF18A556"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc:8.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "615943CB-AE26-4D24-83C0-5A58003F7779"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_audit:8.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "50AE9D1A-553F-4B36-BEFB-D2DDF3EB0ED6"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_calendar_options:8.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "815A5EA9-8F59-4537-8718-5131D1C37E66"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_datamonitor:8.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B04EDA59-F3D9-4B74-A7D1-C6D90CE316BE"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_industrialdatabridge:7.5:sp2:*:*:*:*:*:*",
+                  "matchCriteriaId": "156BFF40-D487-4291-9785-2483AB855959"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_performancemonitor:8.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E7DF10B1-43D1-447C-8EB6-75AA4B86F9A8"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_proagent:8.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "FA03F00E-638A-40F8-A45E-E741A6D99A8B"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_runtime:18:sp1:*:*:professional:*:*:*",
+                  "matchCriteriaId": "EBD19CDF-672F-4688-B195-4D0321F8B5D5"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_runtime:19:*:*:*:professional:*:*:*",
+                  "matchCriteriaId": "3518DDDE-9BEE-4F08-8EF5-E32A966F84DC"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_runtime:20:*:*:*:professional:*:*:*",
+                  "matchCriteriaId": "987B76EF-BBB9-4DB6-BF80-048371AA04C3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_runtime:21:*:*:*:professional:*:*:*",
+                  "matchCriteriaId": "0BBB3A83-99EF-4558-B6BD-D782BCA96EDE"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:simatic_wincc_unified_siqence:21.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "28239860-C7FD-49F2-80D5-5AF0AB35538E"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:tia_portal_cloud_connector:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D0C9A39C-711F-4A18-9075-2E71295F28B2"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:unified_runtime_certification_manager:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6F5164AD-B1C5-4DC5-B85D-DE9B8903FC01"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:siemens:wincc_webnavigator:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "19588788-51BB-42A4-A913-EDD89DF72DE2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc277e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "68DCBD69-AE8E-4442-94F7-8152C8A50104"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc277e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D08A2874-45C5-4128-87E1-333DBF2A33F2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc127e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "846EE524-BC53-4DE5-81C5-6B5EB2DD8BEA"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc127e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F63C0B17-60E2-4240-92FD-4B7C7D8F2C8B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc227e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "03AF8D2A-F1FC-45AD-A720-7BC62FB84523"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc227e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "13E1E902-8158-41D5-A187-B336B72CB3E8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc227g_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2ED11E5B-E60C-4359-B87C-E373DED77677"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc227g:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0D1E85AC-1305-4C5E-AD8B-39B2654F6057"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc277g__firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B4601C08-E4F1-4FF1-B501-8F046E7DB103"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc277g_:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "077DFF7D-CA58-4C49-82E1-C2512D7F2394"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc277g_pro_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "FA07EEB9-5B06-4071-825D-2310AD5ED94F"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc277g_pro:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "65E6026F-2DBE-4438-B4E4-32E910F9EE04"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc327g__firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1A3961E9-B987-4380-9802-2BE389065FBE"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc327g_:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "323D2920-FAE8-44E1-ADC6-5B2486A49A55"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc377g_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "62751FE8-48D7-4D7B-A7DD-4977DE539660"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc377g:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "FDD6F034-BC50-4223-AE5D-319F04C866A8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc327e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "66247E6D-5D2D-4EF7-83F1-350E1961CF68"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc327e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0475FB31-6021-4BBE-8AB2-F2FB0113C8DC"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc347e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "FBA8F555-04D9-40C3-984D-262E4F96B96D"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc347e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "49D276DE-950F-4A61-BA13-DD5D07A17571"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc347g_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "63078737-07BF-4C4F-A5A5-3583FC7ACDD3"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc347g:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "518A8F74-8412-4A2B-BA9D-07EC6F44F64F"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc377e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A6CA7753-1524-4285-B435-EE37405813FE"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc377e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E447CEF0-E8B2-42CE-9826-3174BEC21A9B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc427e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4EC3A82C-1380-4B21-BB17-3760A0B6A027"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc427e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A40D0CDB-7BE6-491F-B730-3B4E10CA159A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc477e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B2558478-44E0-4D42-A6DC-D4262D15A92A"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc477e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "FDF9D4C3-1892-48FA-95B4-835B636A4005"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc477e_pro_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6AD30972-8CE2-46B4-A4B8-B209F6B616AC"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc477e_pro:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3FC5CE20-7D08-4496-A857-C3A4BD0AB1AC"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc527g_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "93AE6073-0F4F-4E0F-9FE0-FC853F69FDA7"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc527g:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "55156889-E9DA-4F04-B894-339DC39CA942"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc547j_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4BFE688A-F03C-4C20-B2F3-0536E830E3CA"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc547j:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4F3E5723-5E00-4DD3-A3CD-E5653FE5449C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc627e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "EFFA7953-DC4C-489A-B5A4-B832FAF3C143"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc627e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "9D9AF082-8345-4BE1-B1FC-6E0316BB833B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc627e-5_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AB3DC9A7-421E-4F89-A2D1-22A58448BB02"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc627e-5:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D97B6EA2-26FD-4A36-85F4-065AE0DC9B57"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc647e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0AC414E9-5DBD-4D60-B0EA-6FB48207B628"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc647e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E430C4C5-D887-47C6-B50F-66EEE9519151"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc677e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "193BF353-5D85-4F2E-94D0-329ED823FF07"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc677e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5F9FA42D-B2F0-456F-89B7-6A5789787FBA"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc847e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D8CE311F-98F9-4E58-9E52-BAFAF87C0819"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc847e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1157418C-14C4-43C4-B63E-7E98D868A94F"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc1047e_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D3FC5B70-E0CE-4A82-9555-5EB5EA9CD480"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc1047e:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "85F2895E-AFB0-4516-B549-93CCD5BB5814"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc3000_smart_v2_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "0B4AFDC9-22FA-4CD8-BCD0-BE6D7E02155B"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc3000_smart_v2:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "3508EAB5-78AF-4596-8BE1-221B535AEA43"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc3000_smart_v3_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5C24B0EE-5277-465E-A334-6468E3B567FA"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc3000_smart_v3:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "8440D002-0C99-4A6F-8870-C71F7897DDE3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-21a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5AAAD7E9-E614-4638-AD84-DCCD092ED35D"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-21a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F4E7FA4E-54F4-4D7E-B472-D56201A90E78"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-24a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D7CDF473-E0F3-427A-9003-29D6F9F56D19"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-24a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1E0C9965-1C27-4546-B5F8-F8B051AAD366"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-28a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C0DB1C13-BECF-4055-8D2B-83F07538F072"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-28a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "55D98935-64C3-4709-AEC0-AF813D512C49"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-29a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AEBE4F82-D7F9-402C-84EF-3270B8AB5F81"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-29a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A626F721-87B0-47A7-BDB4-CDD07920AEED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-32a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E50C79C1-D971-4308-9A16-46F9EB847D47"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-32a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F3BFED76-BD9A-469F-80C0-F576F9336282"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_px-32a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6B2038F3-C31C-49C1-9556-2F4AD41E026C"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_px-32a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "81D4744D-F53F-4543-819E-828483E68451"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-39a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "6EF624C0-207C-482F-8CE7-618B6059A53A"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-39a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AACA7A09-C7FD-4A4B-8B07-F120220986DE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_px-39a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "27AF44BA-C858-4784-9D80-AD7D7467BCBA"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_px-39a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "688103CB-84C6-41D5-B5A0-031F03661AD9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_px-39a_pro_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F76C051A-A981-461D-AA0E-83E9170233A8"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_px-39a_pro:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7FB4E3E2-A876-4232-AD04-544183F53A13"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-53a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D92D9040-1194-4D65-ABA9-7F6F1C070F16"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-53a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1ABF0CB2-E3DF-43D8-B1C1-C5ABCFC1CF3E"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-53b_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "04C33E83-C48A-466E-A3D7-CC2CF5B4A33F"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-53b:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BEFBC1B8-AC8D-4A43-8DEB-4B6E64DFDF94"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-54a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "054D58F0-8D13-4160-92F6-958AA91966BB"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-54a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CED03E8B-6338-43B4-928F-3EF13CF703BC"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-56a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "8F665294-FE3A-4C59-9B6F-3A296E80808B"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-56a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "EC91121E-5FDF-4493-9135-F973C10E4F98"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_bx-59a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F626D65C-8A8D-4E78-8F81-68E65FF590E9"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_bx-59a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7B236D78-1205-4936-A2C0-6BB3578A9FD2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_md-57a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F9E7CFDA-EEC9-4343-B467-99B0AC061E0D"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_md-57a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D0D3A014-7C37-4BA4-96B1-FF1C228A14F8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_px-24a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "809FCA98-C5A7-4B3F-9BBF-062F9E594BC2"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_px-24a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F6E16D30-7CAC-4D3E-A182-91FE9A4B969E"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_px-28a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "12DD13AD-C1CA-4D48-96B4-E6032072A221"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_px-28a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "71A0B45F-A99C-4645-857A-8BF0F994F1CE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rc-543a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "354EDDA5-F69F-420F-965E-45F3A9210F45"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rc-543a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "399060A5-B544-4FF3-878F-9AC729C8384B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rc-543b_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5E02FD78-01B4-4520-B007-6AA9BD6C86CE"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rc-543b:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "972A64FE-27EF-4D04-8C68-D085125009B2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rc-545a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "834B4894-F34A-4F66-BF79-28E9A6DFB971"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rc-545a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BE827323-1F24-4A10-AA9E-913F6194B422"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rw-545a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "07271B38-26CE-4FF3-B547-60B74C27CE92"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rw-545a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BBB05D70-786D-48FC-A647-0454FB9701C8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rs-545a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AF10DE62-2AF0-4F96-ADA6-4AB7F3AA1C32"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rs-545a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2B69D731-2E91-45CF-8697-25A21AB9F466"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rs-717a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F94A3DED-BD46-4D8E-9AE1-FA066A940B47"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rs-717a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "1471CA16-5E81-47FD-AE9B-9D584161764C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rs-828a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "84AF8278-E5AC-4AB9-9325-EAB656E0D8E8"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rs-828a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "173ADE6A-CAF5-4FFA-8377-AE077E87C02B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rw-528a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "08CE812D-A1D1-42AA-9C91-A724FBBC68F8"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rw-528a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F51CF5D2-8E1A-490C-8C56-B87CD56C6A27"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rw-548a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E9D998EA-B7D5-4246-8F92-AA116DA6DE60"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rw-548a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E164BE79-A218-485A-BE0C-D7ABFB7F496F"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rs-528a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "BBB493CA-CBCD-4253-B624-5398545C5D84"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rs-528a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "2279B0DA-9B88-4441-A42F-F453EC908245"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rs-548a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "4F81CCDA-A142-4F29-8407-242F4A975690"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rs-548a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CB420444-840D-47F6-8169-9528DFDF168C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rw-543a_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CAC4EB3F-74E8-41A0-A393-E3A6D309E35C"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rw-543a:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "526CA136-D18A-4ED7-8460-ED5E55482D68"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "operator": "AND",
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:siemens:simatic_ipc_rw-543b_firmware:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "760B220D-EA99-418B-BF5F-1FA244348A3C"
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": false,
+                  "criteria": "cpe:2.3:h:siemens:simatic_ipc_rw-543b:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AD3F990C-7DF2-4E14-A57B-1511088E2936"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "tags": [
+            "Patch",
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://nemesiis.org",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://www.aikido.dev/blog/nemesiis",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+          "tags": [
+            "Mitigation",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://www.slcyber.io/research/nemesiis",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-135195.html",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-476645.html",
+          "tags": [
+            "Broken Link"
+          ]
+        },
+        {
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        }
+      ],
+      "source": "nvd",
+      "products": [
+        "microsoft:.net_framework",
+        "microsoft:internet_information_services"
+      ]
+    },
+    {
+      "id": "CVE-2021-41773",
+      "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions. The fix in Apache HTTP Server 2.4.50 was found to be incomplete, see CVE-2021-42013.",
+      "published": "2021-10-05",
+      "last_modified": "2026-06-17",
+      "status": "Analyzed",
+      "cvss": 9.8,
+      "severity": "CRITICAL",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "attack_vector": "NETWORK",
+      "cwe": [
+        "CWE-22"
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:apache:http_server:2.4.49:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B201CFB2-F626-4DD0-9F6A-DFE8F64203E2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A930E247-0B43-43CB-98FF-6CE7B8189835"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "80E516C0-98A4-4ADE-B69F-66A772E2BAAA"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "82EA4BA7-C38B-4AF3-8914-9E3D089EBDD4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B9C9BC66-FA5F-4774-9BDA-7AB88E2839C4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7F69B9A5-F21B-4904-9F27-95C0F7A628E3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:netapp:cloud_backup:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5C2089EE-5D7F-47EC-8EA5-0F69790564C4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://packetstormsecurity.com/files/164418/Apache-HTTP-Server-2.4.49-Path-Traversal-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/164418/Apache-HTTP-Server-2.4.49-Path-Traversal.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/164629/Apache-2.4.49-2.4.50-Traversal-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/164941/Apache-HTTP-Server-2.4.50-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2021/10/05/2",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2021/10/07/1",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2021/10/07/6",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2021/10/08/1",
+          "tags": [
+            "Exploit",
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        }
+      ],
+      "source": "nvd",
+      "products": [
+        "apache:http_server"
+      ]
+    },
+    {
+      "id": "CVE-2021-42013",
+      "description": "It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue only affects Apache 2.4.49 and Apache 2.4.50 and not earlier versions.",
+      "published": "2021-10-07",
+      "last_modified": "2026-06-17",
+      "status": "Analyzed",
+      "cvss": 9.8,
+      "severity": "CRITICAL",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "attack_vector": "NETWORK",
+      "cwe": [
+        "CWE-22"
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:apache:http_server:2.4.49:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B201CFB2-F626-4DD0-9F6A-DFE8F64203E2"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:apache:http_server:2.4.50:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "F7E0AFD3-D661-4631-86AB-D26F12083D1C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A930E247-0B43-43CB-98FF-6CE7B8189835"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "80E516C0-98A4-4ADE-B69F-66A772E2BAAA"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "82EA4BA7-C38B-4AF3-8914-9E3D089EBDD4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B9C9BC66-FA5F-4774-9BDA-7AB88E2839C4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7F69B9A5-F21B-4904-9F27-95C0F7A628E3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:jd_edwards_enterpriseone_tools:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "9.2.6.0",
+                  "matchCriteriaId": "86305E47-33E9-411C-B932-08C395C09982"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:secure_backup:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "18.1.0.1.0",
+                  "matchCriteriaId": "C01E8B82-71C7-4A4A-A70A-7B147524AB4A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:netapp:cloud_backup:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5C2089EE-5D7F-47EC-8EA5-0F69790564C4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://jvn.jp/en/jp/JVN51106450/index.html",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/164501/Apache-HTTP-Server-2.4.50-Path-Traversal-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/164609/Apache-HTTP-Server-2.4.50-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/164629/Apache-2.4.49-2.4.50-Traversal-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/164941/Apache-HTTP-Server-2.4.50-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/165089/Apache-HTTP-Server-2.4.50-CVE-2021-42013-Exploitation.html",
+          "tags": [
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/167397/Apache-2.4.50-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2021/10/07/6",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        }
+      ],
+      "source": "nvd",
+      "products": [
+        "apache:http_server"
+      ]
+    },
+    {
+      "id": "CVE-2024-38476",
+      "description": "Vulnerability in core of Apache HTTP Server 2.4.59 and earlier are vulnerably to information disclosure, SSRF or local script execution via\u00a0backend applications whose response headers are malicious or exploitable.\n\nUsers are recommended to upgrade to version 2.4.60, which fixes this issue.",
+      "published": "2024-07-01",
+      "last_modified": "2026-06-17",
+      "status": "Modified",
+      "cvss": 9.8,
+      "severity": "CRITICAL",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "attack_vector": "NETWORK",
+      "cwe": [
+        "CWE-829"
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*",
+                  "versionStartIncluding": "2.4.0",
+                  "versionEndExcluding": "2.4.60",
+                  "matchCriteriaId": "13126636-FD76-4E3E-B949-14A5082DE02A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:netapp:clustered_data_ontap:9.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "C3ED302E-F464-40DE-A976-FD518E42D95D"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20240712-0001/",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://seclists.org/fulldisclosure/2024/Oct/11",
+          "tags": []
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2024/07/01/9",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "https://security.netapp.com/advisory/ntap-20240712-0001/",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        }
+      ],
+      "source": "nvd",
+      "products": [
+        "apache:http_server"
+      ]
+    },
+    {
+      "id": "CVE-2021-44790",
+      "description": "A carefully crafted request body can cause a buffer overflow in the mod_lua multipart parser (r:parsebody() called from Lua scripts). The Apache httpd team is not aware of an exploit for the vulnerabilty though it might be possible to craft one. This issue affects Apache HTTP Server 2.4.51 and earlier.",
+      "published": "2021-12-20",
+      "last_modified": "2026-06-17",
+      "status": "Analyzed",
+      "cvss": 9.8,
+      "severity": "CRITICAL",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "attack_vector": "NETWORK",
+      "cwe": [
+        "CWE-787"
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "2.4.52",
+                  "matchCriteriaId": "03FD29A5-886E-4561-97D0-2267DA27A47D"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "A930E247-0B43-43CB-98FF-6CE7B8189835"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "80E516C0-98A4-4ADE-B69F-66A772E2BAAA"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:36:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5C675112-476C-4D7C-BCB9-A2FB2D0BC9FD"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "07B237A9-69A3-4A9C-9DA0-4E06BD37AE73"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "FA6FEEC2-9F11-4643-8827-749718254FED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:tenable:tenable.sc:*:*:*:*:*:*:*:*",
+                  "versionStartIncluding": "5.16.0",
+                  "versionEndExcluding": "5.20.0",
+                  "matchCriteriaId": "7A939B08-CFD8-44D6-B06A-71819E7EFF21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:netapp:cloud_backup:-:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "5C2089EE-5D7F-47EC-8EA5-0F69790564C4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:communications_element_manager:*:*:*:*:*:*:*:*",
+                  "versionEndIncluding": "9.0",
+                  "matchCriteriaId": "F2AD8797-A70D-4FC7-8A7B-1EF9F43AB4DF"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:communications_operations_monitor:4.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CBE1A019-7BB6-4226-8AC4-9D6927ADAEFA"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:communications_operations_monitor:4.4:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B98BAEB2-A540-4E8A-A946-C4331B913AFD"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:communications_operations_monitor:5.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B8FBE260-E306-4215-80C0-D2D27CA43E0F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:communications_session_report_manager:*:*:*:*:*:*:*:*",
+                  "versionEndIncluding": "9.0",
+                  "matchCriteriaId": "676F28B8-F780-4441-8062-53E1D69200DF"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:communications_session_route_manager:*:*:*:*:*:*:*:*",
+                  "versionEndIncluding": "9.0",
+                  "matchCriteriaId": "9D164570-BB85-4090-B3C6-2CAB324BDAD6"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:http_server:12.2.1.3.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "DFC79B17-E9D2-44D5-93ED-2F959E7A3D43"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:http_server:12.2.1.4.0:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "AD04BEE5-E9A8-4584-A68C-0195CE9C402C"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.1:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "82EA4BA7-C38B-4AF3-8914-9E3D089EBDD4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.2:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "B9C9BC66-FA5F-4774-9BDA-7AB88E2839C4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:instantis_enterprisetrack:17.3:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "7F69B9A5-F21B-4904-9F27-95C0F7A628E3"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:oracle:zfs_storage_appliance_kit:8.8:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "D3E503FB-6279-4D4A-91D8-E237ECF9D2B0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2020-001:*:*:*:*:*:*",
+                  "matchCriteriaId": "F1F4BF7F-90D4-4668-B4E6-B06F4070F448"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-001:*:*:*:*:*:*",
+                  "matchCriteriaId": "0F441A43-1669-478D-9EC8-E96882DE4F9F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-002:*:*:*:*:*:*",
+                  "matchCriteriaId": "D425C653-37A2-448C-BF2F-B684ADB08A26"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-003:*:*:*:*:*:*",
+                  "matchCriteriaId": "A54D63B7-B92B-47C3-B1C5-9892E5873A98"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-004:*:*:*:*:*:*",
+                  "matchCriteriaId": "3456176F-9185-4EE2-A8CE-3D989D674AB7"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-005:*:*:*:*:*:*",
+                  "matchCriteriaId": "D337EE21-2F00-484D-9285-F2B0248D7A19"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-006:*:*:*:*:*:*",
+                  "matchCriteriaId": "012052B5-9AA7-4FD3-9C80-5F615330039D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-007:*:*:*:*:*:*",
+                  "matchCriteriaId": "50F21A3C-0AC3-48C5-A4F8-5A7B478875B4"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-008:*:*:*:*:*:*",
+                  "matchCriteriaId": "8E974DC6-F7D9-4389-9AF9-863F6E419CE6"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2022-001:*:*:*:*:*:*",
+                  "matchCriteriaId": "156A6382-2BD3-4882-90B2-8E7CF6659E17"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2022-002:*:*:*:*:*:*",
+                  "matchCriteriaId": "20A2FDB2-6712-406A-9896-C0B44508B07D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2022-003:*:*:*:*:*:*",
+                  "matchCriteriaId": "49F537A0-DC42-4176-B22F-C80D179DD99D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "10.15.7",
+                  "matchCriteriaId": "3BD2A211-4E62-40BF-9BA0-5239FA6F0AF8"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+                  "versionStartIncluding": "11.0",
+                  "versionEndExcluding": "11.6.6",
+                  "matchCriteriaId": "09A6345C-D813-43BA-B12E-789C80653F86"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+                  "versionStartIncluding": "12.0",
+                  "versionEndExcluding": "12.4",
+                  "matchCriteriaId": "35154201-43EA-4C22-B0BA-D1A24C46D320"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://httpd.apache.org/security/vulnerabilities_24.html",
+          "tags": [
+            "Vendor Advisory"
+          ]
+        },
+        {
+          "url": "http://packetstormsecurity.com/files/171631/Apache-2.4.x-Buffer-Overflow.html",
+          "tags": [
+            "Exploit"
+          ]
+        },
+        {
+          "url": "http://seclists.org/fulldisclosure/2022/May/33",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://seclists.org/fulldisclosure/2022/May/35",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://seclists.org/fulldisclosure/2022/May/38",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2021/12/20/4",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/BFSWOH4X77CV7AH7C4RMHUBDWKQDL4YH/",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/RGWILBORT67SHMSLYSQZG2NMXGCMPUZO/",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        }
+      ],
+      "source": "nvd",
+      "products": [
+        "apache:http_server"
+      ]
+    },
+    {
+      "id": "CVE-2023-38408",
+      "description": "The PKCS#11 feature in ssh-agent in OpenSSH before 9.3p2 has an insufficiently trustworthy search path, leading to remote code execution if an agent is forwarded to an attacker-controlled system. (Code in /usr/lib is not necessarily safe for loading into ssh-agent.) NOTE: this issue exists because of an incomplete fix for CVE-2016-10009.",
+      "published": "2023-07-20",
+      "last_modified": "2026-10-15",
+      "status": "Modified",
+      "cvss": 9.8,
+      "severity": "CRITICAL",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "attack_vector": "NETWORK",
+      "cwe": [
+        "CWE-428"
+      ],
+      "configurations": [
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "9.3",
+                  "matchCriteriaId": "BF546253-FE80-4416-A138-D79D7288229F"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:openbsd:openssh:9.3:-:*:*:*:*:*:*",
+                  "matchCriteriaId": "031E80CD-A7CF-447A-AEEF-EB97EB99A762"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:a:openbsd:openssh:9.3:p1:*:*:*:*:*:*",
+                  "matchCriteriaId": "97FEC052-52ED-464F-AF19-3621775292D6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nodes": [
+            {
+              "operator": "OR",
+              "negate": false,
+              "cpeMatch": [
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:37:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "E30D0E6F-4AE8-4284-8716-991DFA48CC5D"
+                },
+                {
+                  "vulnerable": true,
+                  "criteria": "cpe:2.3:o:fedoraproject:fedora:38:*:*:*:*:*:*:*",
+                  "matchCriteriaId": "CC559B26-5DFC-4B7A-A27C-B77DE755DFF9"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "url": "http://packetstormsecurity.com/files/173661/OpenSSH-Forwarded-SSH-Agent-Remote-Code-Execution.html",
+          "tags": [
+            "Exploit",
+            "Third Party Advisory",
+            "VDB Entry"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2023/07/20/1",
+          "tags": [
+            "Exploit",
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2023/07/20/2",
+          "tags": [
+            "Mailing List",
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2023/09/22/11",
+          "tags": []
+        },
+        {
+          "url": "http://www.openwall.com/lists/oss-security/2023/09/22/9",
+          "tags": []
+        },
+        {
+          "url": "https://blog.qualys.com/vulnerabilities-threat-research/2023/07/19/cve-2023-38408-remote-code-execution-in-opensshs-forwarded-ssh-agent",
+          "tags": [
+            "Third Party Advisory"
+          ]
+        },
+        {
+          "url": "https://github.com/openbsd/src/commit/7bc29a9d5cd697290aa056e94ecee6253d3425f8",
+          "tags": [
+            "Patch"
+          ]
+        },
+        {
+          "url": "https://github.com/openbsd/src/commit/f03a4faa55c4ce0818324701dadbf91988d7351d",
+          "tags": [
+            "Patch"
+          ]
+        }
+      ],
+      "source": "nvd",
+      "products": [
+        "openbsd:openssh"
+      ]
+    }
+  ],
+  "kev": {
+    "CVE-2026-142748": {
+      "date_added": "2026-12-09",
+      "due_date": "2026-12-12",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "ransomware": "Known",
+      "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+      "source": "cisa-kev"
+    },
+    "CVE-2021-41773": {
+      "date_added": "2021-11-03",
+      "due_date": "2021-11-17",
+      "vendor": "Apache",
+      "product": "HTTP Server",
+      "name": "Apache HTTP Server Path Traversal Vulnerability",
+      "ransomware": "Known",
+      "description": "Apache HTTP Server contains a path traversal vulnerability that allows an attacker to perform remote code execution if files outside directories configured by Alias-like directives are not under default \ufffdrequire all denied\ufffd or if CGI scripts are enabled. The original patch issued under this CVE ID is insufficient, please review remediation information under CVE-2021-42013.",
+      "source": "cisa-kev"
+    },
+    "CVE-2021-42013": {
+      "date_added": "2021-11-03",
+      "due_date": "2021-11-17",
+      "vendor": "Apache",
+      "product": "HTTP Server",
+      "name": "Apache HTTP Server Path Traversal Vulnerability",
+      "ransomware": "Known",
+      "description": "Apache HTTP Server contains a path traversal vulnerability that allows an attacker to perform remote code execution if files outside directories configured by Alias-like directives are not under default require all denied or if CGI scripts are enabled. This CVE ID resolves an incomplete patch for CVE-2021-41773.",
+      "source": "cisa-kev"
+    }
+  },
+  "modules": {
+    "CVE-2026-142748": [
+      {
+        "fullname": "exploit/windows/iis/iis_nemesiis",
+        "name": "Microsoft IIS ASP.NET Dynamic Compilation Code Injection (NemesIIS)",
+        "type": "exploit",
+        "rank": "Excellent",
+        "rank_code": 600,
+        "platform": "Windows",
+        "arch": "x86, x64, cmd",
+        "rport": 80,
+        "autofilter_ports": [
+          80,
+          8080,
+          443,
+          8000,
+          8888,
+          8880,
+          8008,
+          3000,
+          8443
+        ],
+        "autofilter_services": [
+          "http",
+          "https"
+        ],
+        "targets": [
+          "Automatic",
+          "Windows Command"
+        ],
+        "check": true,
+        "disclosure_date": "2026-12-08",
+        "description": "This module exploits CVE-2026-142748, a code injection vulnerability (\"NemesIIS\", CWE-94, CVSS 9.8) in the ASP.NET dynamic compilation pipeline of the .NET Framework, fixed in the 2026-12-08 cumulative updates. Classic ASP.NET compiles each .aspx page on first request and writes the page's physical path into #ExternalSource(\"...\") pragmas in the generated source without escaping it. When the application uses legacy path handling -- the default unless it targets .NET Framework 4.6.2 or later -- the request URI is mapped onto the physical path one-for-one, and characters that are legal in Windows file names (the curly quotes U+201C/U+201D, the fullwidth quotation mark U+FF02, and the line s...",
+        "references": [
+          "CVE-2026-142748",
+          "CWE-CWE-94",
+          "URL-https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "URL-https://www.slcyber.io/research/nemesiis-writeup",
+          "URL-https://www.vulncheck.com/blog/cve-2026-142748-nemesiis",
+          "URL-https://github.com/dinosn/CVE-2026-142748",
+          "URL-https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359"
+        ],
+        "path": "modules/exploits/windows/iis/iis_nemesiis.rb",
+        "module_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/iis/iis_nemesiis.rb",
+        "source": "metasploit"
+      }
+    ],
+    "CVE-2021-41773": [
+      {
+        "fullname": "exploit/multi/http/apache_normalize_path_rce",
+        "name": "Apache 2.4.49/2.4.50 Traversal RCE",
+        "type": "exploit",
+        "rank": "Excellent",
+        "rank_code": 600,
+        "platform": "Linux,Unix",
+        "arch": "x64, x86, cmd",
+        "rport": 443,
+        "autofilter_ports": [
+          80,
+          8080,
+          443,
+          8000,
+          8888,
+          8880,
+          8008,
+          3000,
+          8443
+        ],
+        "autofilter_services": [
+          "http",
+          "https"
+        ],
+        "targets": [
+          "Automatic (Dropper)",
+          "Unix Command (In-Memory)"
+        ],
+        "check": true,
+        "disclosure_date": "2021-05-10",
+        "description": "This module exploit an unauthenticated RCE vulnerability which exists in Apache version 2.4.49 (CVE-2021-41773). If files outside of the document root are not protected by 'require all denied' and CGI has been explicitly enabled, it can be used to execute arbitrary commands (Remote Command Execution). This vulnerability has been reintroduced in Apache 2.4.50 fix (CVE-2021-42013).",
+        "references": [
+          "CVE-2021-41773",
+          "CVE-2021-42013",
+          "URL-https://httpd.apache.org/security/vulnerabilities_24.html",
+          "URL-https://github.com/RootUp/PersonalStuff/blob/master/http-vuln-cve-2021-41773.nse",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/blob/master/vulnerabilities/apache/apache-httpd-rce.yaml",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/commit/9384dd235ec5107f423d930ac80055f2ce2bff74",
+          "URL-https://attackerkb.com/topics/1RltOPCYqE/cve-2021-41773/rapid7-analysis"
+        ],
+        "path": "modules/exploits/multi/http/apache_normalize_path_rce.rb",
+        "module_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/apache_normalize_path_rce.rb",
+        "source": "metasploit"
+      },
+      {
+        "fullname": "auxiliary/scanner/http/apache_normalize_path",
+        "name": "Apache 2.4.49/2.4.50 Traversal RCE scanner",
+        "type": "auxiliary",
+        "rank": "Normal",
+        "rank_code": 300,
+        "platform": "",
+        "arch": "",
+        "rport": 443,
+        "autofilter_ports": [
+          80,
+          8080,
+          443,
+          8000,
+          8888,
+          8880,
+          8008,
+          3000,
+          8443
+        ],
+        "autofilter_services": [
+          "http",
+          "https"
+        ],
+        "targets": [],
+        "check": false,
+        "disclosure_date": "2021-05-10",
+        "description": "This module scans for an unauthenticated RCE vulnerability which exists in Apache version 2.4.49 (CVE-2021-41773). If files outside of the document root are not protected by 'require all denied' and CGI has been explicitly enabled, it can be used to execute arbitrary commands (Remote Command Execution). This vulnerability has been reintroduced in Apache 2.4.50 fix (CVE-2021-42013).",
+        "references": [
+          "CVE-2021-41773",
+          "CVE-2021-42013",
+          "URL-https://httpd.apache.org/security/vulnerabilities_24.html",
+          "URL-https://github.com/RootUp/PersonalStuff/blob/master/http-vuln-cve-2021-41773.nse",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/blob/master/vulnerabilities/apache/apache-httpd-rce.yaml",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/commit/9384dd235ec5107f423d930ac80055f2ce2bff74",
+          "URL-https://attackerkb.com/topics/1RltOPCYqE/cve-2021-41773/rapid7-analysis"
+        ],
+        "path": "modules/auxiliary/scanner/http/apache_normalize_path.rb",
+        "module_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/apache_normalize_path.rb",
+        "source": "metasploit"
+      }
+    ],
+    "CVE-2021-42013": [
+      {
+        "fullname": "exploit/multi/http/apache_normalize_path_rce",
+        "name": "Apache 2.4.49/2.4.50 Traversal RCE",
+        "type": "exploit",
+        "rank": "Excellent",
+        "rank_code": 600,
+        "platform": "Linux,Unix",
+        "arch": "x64, x86, cmd",
+        "rport": 443,
+        "autofilter_ports": [
+          80,
+          8080,
+          443,
+          8000,
+          8888,
+          8880,
+          8008,
+          3000,
+          8443
+        ],
+        "autofilter_services": [
+          "http",
+          "https"
+        ],
+        "targets": [
+          "Automatic (Dropper)",
+          "Unix Command (In-Memory)"
+        ],
+        "check": true,
+        "disclosure_date": "2021-05-10",
+        "description": "This module exploit an unauthenticated RCE vulnerability which exists in Apache version 2.4.49 (CVE-2021-41773). If files outside of the document root are not protected by 'require all denied' and CGI has been explicitly enabled, it can be used to execute arbitrary commands (Remote Command Execution). This vulnerability has been reintroduced in Apache 2.4.50 fix (CVE-2021-42013).",
+        "references": [
+          "CVE-2021-41773",
+          "CVE-2021-42013",
+          "URL-https://httpd.apache.org/security/vulnerabilities_24.html",
+          "URL-https://github.com/RootUp/PersonalStuff/blob/master/http-vuln-cve-2021-41773.nse",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/blob/master/vulnerabilities/apache/apache-httpd-rce.yaml",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/commit/9384dd235ec5107f423d930ac80055f2ce2bff74",
+          "URL-https://attackerkb.com/topics/1RltOPCYqE/cve-2021-41773/rapid7-analysis"
+        ],
+        "path": "modules/exploits/multi/http/apache_normalize_path_rce.rb",
+        "module_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/apache_normalize_path_rce.rb",
+        "source": "metasploit"
+      },
+      {
+        "fullname": "auxiliary/scanner/http/apache_normalize_path",
+        "name": "Apache 2.4.49/2.4.50 Traversal RCE scanner",
+        "type": "auxiliary",
+        "rank": "Normal",
+        "rank_code": 300,
+        "platform": "",
+        "arch": "",
+        "rport": 443,
+        "autofilter_ports": [
+          80,
+          8080,
+          443,
+          8000,
+          8888,
+          8880,
+          8008,
+          3000,
+          8443
+        ],
+        "autofilter_services": [
+          "http",
+          "https"
+        ],
+        "targets": [],
+        "check": false,
+        "disclosure_date": "2021-05-10",
+        "description": "This module scans for an unauthenticated RCE vulnerability which exists in Apache version 2.4.49 (CVE-2021-41773). If files outside of the document root are not protected by 'require all denied' and CGI has been explicitly enabled, it can be used to execute arbitrary commands (Remote Command Execution). This vulnerability has been reintroduced in Apache 2.4.50 fix (CVE-2021-42013).",
+        "references": [
+          "CVE-2021-41773",
+          "CVE-2021-42013",
+          "URL-https://httpd.apache.org/security/vulnerabilities_24.html",
+          "URL-https://github.com/RootUp/PersonalStuff/blob/master/http-vuln-cve-2021-41773.nse",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/blob/master/vulnerabilities/apache/apache-httpd-rce.yaml",
+          "URL-https://github.com/projectdiscovery/nuclei-templates/commit/9384dd235ec5107f423d930ac80055f2ce2bff74",
+          "URL-https://attackerkb.com/topics/1RltOPCYqE/cve-2021-41773/rapid7-analysis"
+        ],
+        "path": "modules/auxiliary/scanner/http/apache_normalize_path.rb",
+        "module_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/apache_normalize_path.rb",
+        "source": "metasploit"
+      }
+    ]
+  },
+  "exploitdb": {
+    "CVE-2021-41773": [
+      {
+        "id": "50383",
+        "description": "Apache HTTP Server 2.4.49 - Directory Traversal / Remote Code Execution (RCE)",
+        "type": "webapps",
+        "platform": "multiple",
+        "port": "",
+        "date_published": "2021-10-06",
+        "verified": true,
+        "path": "exploits/multiple/webapps/50383.sh",
+        "url": "https://www.exploit-db.com/exploits/50383",
+        "source": "exploitdb"
+      },
+      {
+        "id": "50512",
+        "description": "Apache HTTP Server 2.4.50 - Directory Traversal / Remote Code Execution (RCE) (3)",
+        "type": "webapps",
+        "platform": "multiple",
+        "port": "",
+        "date_published": "2021-11-11",
+        "verified": true,
+        "path": "exploits/multiple/webapps/50512.py",
+        "url": "https://www.exploit-db.com/exploits/50512",
+        "source": "exploitdb"
+      }
+    ],
+    "CVE-2021-42013": [
+      {
+        "id": "50406",
+        "description": "Apache HTTP Server 2.4.50 - Directory Traversal / Remote Code Execution (RCE) (1)",
+        "type": "webapps",
+        "platform": "multiple",
+        "port": "",
+        "date_published": "2021-10-13",
+        "verified": true,
+        "path": "exploits/multiple/webapps/50406.sh",
+        "url": "https://www.exploit-db.com/exploits/50406",
+        "source": "exploitdb"
+      },
+      {
+        "id": "50512",
+        "description": "Apache HTTP Server 2.4.50 - Directory Traversal / Remote Code Execution (RCE) (3)",
+        "type": "webapps",
+        "platform": "multiple",
+        "port": "",
+        "date_published": "2021-11-11",
+        "verified": true,
+        "path": "exploits/multiple/webapps/50512.py",
+        "url": "https://www.exploit-db.com/exploits/50512",
+        "source": "exploitdb"
+      },
+      {
+        "id": "50446",
+        "description": "Apache HTTP Server 2.4.50 - Directory Traversal / Remote Code Execution (RCE) (2)",
+        "type": "webapps",
+        "platform": "multiple",
+        "port": "",
+        "date_published": "2021-10-25",
+        "verified": false,
+        "path": "exploits/multiple/webapps/50446.sh",
+        "url": "https://www.exploit-db.com/exploits/50446",
+        "source": "exploitdb"
+      }
+    ],
+    "CVE-2021-44790": [
+      {
+        "id": "51193",
+        "description": "Apache 2.4.x - Buffer Overflow",
+        "type": "webapps",
+        "platform": "multiple",
+        "port": "",
+        "date_published": "2023-04-01",
+        "verified": true,
+        "path": "exploits/multiple/webapps/51193.py",
+        "url": "https://www.exploit-db.com/exploits/51193",
+        "source": "exploitdb"
+      }
+    ]
+  },
+  "epss": {
+    "CVE-2026-142748": {
+      "epss": 0.9984,
+      "percentile": 0.99961,
+      "date": "2026-12-21"
+    },
+    "CVE-2021-41773": {
+      "epss": 0.99992,
+      "percentile": 0.99985,
+      "date": "2026-12-21"
+    },
+    "CVE-2021-42013": {
+      "epss": 0.99964,
+      "percentile": 0.99976,
+      "date": "2026-12-21"
+    },
+    "CVE-2024-38476": {
+      "epss": 0.41611,
+      "percentile": 0.98747,
+      "date": "2026-12-21"
+    },
+    "CVE-2021-44790": {
+      "epss": 0.9684,
+      "percentile": 0.99887,
+      "date": "2026-12-21"
+    },
+    "CVE-2023-38408": {
+      "epss": 0.797,
+      "percentile": 0.9962,
+      "date": "2026-12-21"
+    }
+  }
+}

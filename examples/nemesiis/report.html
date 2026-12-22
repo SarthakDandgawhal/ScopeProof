@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScopeProof Report — lab-win2025.corp.test</title>
+<style>:root {
+  --bg: #080d13;
+  --bg-2: #0c141d;
+  --panel: #101a24;
+  --panel-2: #14212d;
+  --panel-3: #192936;
+  --line: #1d2d3c;
+  --line-2: #2a3f52;
+  --text: #e8f0f7;
+  --muted: #8ea3b7;
+  --dim: #63788c;
+  --teal: #39d5bd;
+  --teal-dim: rgba(57, 213, 189, .12);
+  --amber: #f6b94b;
+  --amber-dim: rgba(246, 185, 75, .13);
+  --red: #ff6f6f;
+  --red-dim: rgba(255, 111, 111, .13);
+  --blue: #62aefc;
+  --blue-dim: rgba(98, 174, 252, .13);
+  --green: #61d98b;
+  --green-dim: rgba(97, 217, 139, .12);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 18px 50px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 78% -8%, rgba(57, 213, 189, .09), transparent 62%),
+    radial-gradient(900px 500px at -5% 30%, rgba(98, 174, 252, .06), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select { font-family: inherit; }
+button { cursor: pointer; }
+code, .mono { font-family: var(--mono); }
+
+.boot { padding: 80px 24px; text-align: center; color: var(--muted); font-family: var(--mono); }
+
+/* ---------- Shell ---------- */
+.shell { display: grid; grid-template-columns: 286px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: linear-gradient(180deg, #0b131c 0%, #0a1119 100%);
+  border-right: 1px solid var(--line);
+  padding: 22px 18px 18px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(57, 213, 189, .22), rgba(98, 174, 252, .16));
+  border: 1px solid rgba(57, 213, 189, .42); color: var(--teal);
+  box-shadow: inset 0 0 18px rgba(57, 213, 189, .10);
+}
+.brand-name { font-weight: 750; letter-spacing: -.02em; font-size: 18px; line-height: 1.1; }
+.brand-sub { font-size: 11px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+.side-block { border-top: 1px solid var(--line); padding-top: 16px; }
+.side-title { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; font-weight: 650; }
+.scenario-list { display: flex; flex-direction: column; gap: 8px; }
+.scenario-btn {
+  width: 100%; text-align: left; padding: 10px 11px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  display: flex; gap: 10px; align-items: flex-start; transition: border-color .15s, background .15s;
+}
+.scenario-btn:hover { border-color: var(--line-2); background: var(--panel-2); }
+.scenario-btn.active { border-color: rgba(57, 213, 189, .55); background: var(--teal-dim); }
+.scenario-btn .sc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); margin-top: 6px; flex: 0 0 auto; }
+.scenario-btn.active .sc-dot { background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+.scenario-btn .sc-name { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.scenario-btn .sc-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+.scan-form { display: flex; flex-direction: column; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+.field input[type="text"], .field select {
+  width: 100%; background: #0a121a; border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.5px; outline: none;
+}
+.field input:focus, .field select:focus { border-color: rgba(57, 213, 189, .55); box-shadow: 0 0 0 3px rgba(57, 213, 189, .08); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.checkbox-row { display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.checkbox-row input { margin-top: 2px; accent-color: var(--teal); }
+.hint { font-size: 11px; color: var(--dim); line-height: 1.4; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 9px; padding: 9px 13px; font-size: 12.5px; font-weight: 650;
+  border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text);
+  transition: background .15s, border-color .15s, transform .05s; white-space: nowrap;
+}
+.btn:hover { background: var(--panel-3); border-color: #3a5268; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: linear-gradient(135deg, #2bc7b1, #1b9f95); border-color: transparent; color: #04110f; }
+.btn-primary:hover { background: linear-gradient(135deg, #3ad8c2, #22ada2); border-color: transparent; }
+.btn-ghost { background: transparent; }
+.btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-block { width: 100%; }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.side-footer { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; font-size: 11px; color: var(--dim); line-height: 1.5; }
+.side-footer strong { color: var(--muted); font-weight: 600; }
+.static-report .sidebar .gui-only { display: none !important; }
+.static-only { display: none; }
+.static-report .static-only { display: block; }
+.app-error { border: 1px solid rgba(255, 111, 111, .4); background: var(--red-dim); color: #ffc9c9; border-radius: 11px; padding: 11px 13px; margin-bottom: 14px; font-size: 12px; }
+
+/* ---------- Main ---------- */
+.main { min-width: 0; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 13px 26px; background: rgba(8, 13, 19, .86); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.crumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); min-width: 0; }
+.crumb strong { color: var(--text); font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumb .sep { color: var(--dim); }
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.mode-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--line-2); color: var(--muted); background: var(--panel);
+}
+.mode-badge.simulated { color: var(--amber); border-color: rgba(246, 185, 75, .45); background: var(--amber-dim); }
+.mode-badge.live { color: var(--teal); border-color: rgba(57, 213, 189, .45); background: var(--teal-dim); }
+.mode-badge.offline { color: var(--blue); border-color: rgba(98, 174, 252, .4); background: var(--blue-dim); }
+.content { padding: 24px 26px 50px; max-width: 1480px; margin: 0 auto; }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) auto; gap: 22px; align-items: center;
+  background:
+    linear-gradient(120deg, rgba(57, 213, 189, .07), transparent 42%),
+    linear-gradient(180deg, #111c27, #0d161f);
+  border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ""; position: absolute; right: -70px; top: -90px; width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(57, 213, 189, .12), transparent 68%); pointer-events: none;
+}
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(22px, 2.5vw, 32px); letter-spacing: -.025em; line-height: 1.15; font-weight: 760; }
+.hero-sub { color: var(--muted); font-size: 13px; max-width: 720px; margin: 0 0 14px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 12px; }
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-meta strong { color: var(--text); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 650; letter-spacing: .03em; border: 1px solid var(--line-2); color: var(--muted); background: rgba(255,255,255,.02);
+  white-space: nowrap;
+}
+.chip.red { color: var(--red); border-color: rgba(255, 111, 111, .4); background: var(--red-dim); }
+.chip.amber { color: var(--amber); border-color: rgba(246, 185, 75, .4); background: var(--amber-dim); }
+.chip.teal { color: var(--teal); border-color: rgba(57, 213, 189, .4); background: var(--teal-dim); }
+.chip.blue { color: var(--blue); border-color: rgba(98, 174, 252, .4); background: var(--blue-dim); }
+.chip.gray { color: var(--muted); }
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-right: 6px; }
+.gauge { position: relative; width: 138px; height: 138px; }
+.gauge svg { transform: rotate(-90deg); }
+.gauge-track { stroke: #1a2a38; }
+.gauge-fill { stroke-linecap: round; transition: stroke-dashoffset .7s ease; }
+.gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.gauge-score { font-size: 31px; font-weight: 780; letter-spacing: -.04em; line-height: 1; }
+.gauge-of { font-size: 10px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; margin-top: 3px; }
+.gauge-label { font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.gauge-label.critical { color: var(--red); } .gauge-label.high { color: var(--amber); }
+.gauge-label.medium { color: var(--blue); } .gauge-label.low, .gauge-label.none { color: var(--green); }
+
+/* ---------- Pipeline ---------- */
+.pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.pipe-step {
+  display: flex; gap: 9px; align-items: flex-start; padding: 10px 11px; border: 1px solid var(--line);
+  border-radius: 11px; background: rgba(16, 26, 36, .72); min-width: 0;
+}
+.pipe-step.done { border-color: rgba(57, 213, 189, .25); }
+.pipe-num {
+  width: 21px; height: 21px; border-radius: 6px; flex: 0 0 auto; display: grid; place-items: center;
+  font-size: 10.5px; font-weight: 750; color: var(--teal); background: var(--teal-dim); border: 1px solid rgba(57, 213, 189, .28);
+  font-family: var(--mono);
+}
+.pipe-body { min-width: 0; }
+.pipe-title { font-size: 11px; font-weight: 650; white-space: normal; line-height: 1.25; }
+.pipe-detail { font-size: 10.5px; color: var(--dim); line-height: 1.35; margin-top: 2px; }
+
+/* ---------- Stats ---------- */
+.grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.stat {
+  background: linear-gradient(180deg, #111c27, #0e1720); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 15px 15px 13px; position: relative; overflow: hidden; min-width: 0;
+}
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line-2); }
+.stat.teal::before { background: var(--teal); } .stat.red::before { background: var(--red); }
+.stat.amber::before { background: var(--amber); } .stat.blue::before { background: var(--blue); } .stat.green::before { background: var(--green); }
+.stat-top { display: flex; align-items: center; justify-content: space-between; color: var(--dim); margin-bottom: 8px; }
+.stat-label { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.stat-value { font-size: 27px; font-weight: 780; letter-spacing: -.04em; line-height: 1.05; }
+.stat-value small { font-size: 12px; color: var(--dim); font-weight: 600; letter-spacing: 0; }
+.stat-sub { font-size: 11px; color: var(--dim); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Sections & cards ---------- */
+.section { margin-top: 24px; scroll-margin-top: 74px; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+.section-title { font-size: 15px; font-weight: 720; letter-spacing: -.01em; margin: 0; display: flex; align-items: center; gap: 8px; }
+.section-title .idx { font-family: var(--mono); font-size: 10.5px; color: var(--teal); font-weight: 600; }
+.section-sub { color: var(--dim); font-size: 12px; margin-top: 3px; }
+.card { background: linear-gradient(180deg, #101a24, #0d161f); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.card + .card { margin-top: 12px; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.card-title { font-size: 12.5px; font-weight: 700; letter-spacing: .01em; }
+.card-sub { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+
+.top-finding {
+  display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; align-items: stretch;
+  border: 1px solid rgba(255, 111, 111, .28);
+  background: linear-gradient(120deg, rgba(255, 111, 111, .07), transparent 46%), linear-gradient(180deg, #111c27, #0d161f);
+}
+.tf-kicker { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+.tf-title { font-size: 21px; font-weight: 760; letter-spacing: -.02em; margin: 0 0 6px; }
+.tf-desc { color: var(--muted); font-size: 13px; margin: 0 0 12px; max-width: 880px; }
+.tf-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tf-side { display: flex; flex-direction: column; gap: 8px; justify-content: center; border-left: 1px solid var(--line); padding-left: 18px; }
+.tf-metric { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; color: var(--muted); }
+.tf-metric strong { color: var(--text); font-size: 15px; font-weight: 720; }
+.tf-bar { height: 5px; border-radius: 99px; background: #1a2a38; overflow: hidden; margin-top: 2px; }
+.tf-bar > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--red)); }
+
+/* ---------- Workspace ---------- */
+.workspace { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 14px; align-items: start; }
+.services-panel { display: flex; flex-direction: column; gap: 8px; }
+.service-card {
+  width: 100%; text-align: left; display: flex; gap: 11px; padding: 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: linear-gradient(180deg, #101a24, #0d161f); color: var(--text);
+  transition: border-color .15s, background .15s;
+}
+.service-card:hover { border-color: var(--line-2); background: var(--panel-2); }
+.service-card.active { border-color: rgba(57, 213, 189, .55); background: linear-gradient(180deg, rgba(57, 213, 189, .08), #0e1a22); box-shadow: 0 0 0 1px rgba(57, 213, 189, .12); }
+.svc-port { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--teal); min-width: 55px; padding-top: 2px; }
+.svc-info { min-width: 0; flex: 1; }
+.svc-name { font-size: 12.5px; font-weight: 680; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.svc-prod { font-size: 11px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.svc-meta { display: flex; align-items: center; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+.risk-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--muted); }
+.risk-pill.critical { color: var(--red); border-color: rgba(255, 111, 111, .4); background: var(--red-dim); }
+.risk-pill.high { color: var(--amber); border-color: rgba(246, 185, 75, .4); background: var(--amber-dim); }
+.risk-pill.medium { color: var(--blue); border-color: rgba(98, 174, 252, .4); background: var(--blue-dim); }
+.risk-pill.low, .risk-pill.none { color: var(--green); border-color: rgba(97, 217, 139, .35); background: var(--green-dim); }
+.risk-pill.info { color: var(--muted); }
+
+.findings-panel { min-width: 0; }
+.svc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.svc-header h3 { margin: 0; font-size: 17px; font-weight: 730; letter-spacing: -.015em; }
+.svc-header .sub { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.stack-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.cpe-chip { font-family: var(--mono); font-size: 10px; color: var(--muted); background: #0a121a; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cpe-chip b { color: var(--teal); font-weight: 600; }
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 600; }
+.filter-chip:hover { border-color: var(--line-2); color: var(--text); }
+.filter-chip.active { color: var(--teal); border-color: rgba(57, 213, 189, .45); background: var(--teal-dim); }
+.search { display: flex; align-items: center; gap: 6px; background: #0a121a; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; min-width: 190px; }
+.search input { background: transparent; border: 0; outline: none; color: var(--text); font-size: 11.5px; width: 100%; }
+.search svg { color: var(--dim); flex: 0 0 auto; }
+
+.cve-list { display: flex; flex-direction: column; gap: 7px; }
+.cve-row {
+  display: grid; grid-template-columns: 136px minmax(0, 1.5fr) 54px 92px 112px minmax(0, .85fr) 12px; gap: 9px; align-items: center;
+  padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; background: #0c151e; cursor: pointer;
+  transition: border-color .15s, background .15s; text-align: left; color: var(--text); width: 100%;
+}
+.cve-row:hover { border-color: var(--line-2); background: var(--panel-2); }
+.cve-id { font-family: var(--mono); font-size: 11.5px; font-weight: 650; color: var(--text); white-space: nowrap; }
+.cve-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cve-cvss { text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+.sev-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; background: var(--dim); }
+.sev-dot.critical { background: var(--red); } .sev-dot.high { background: var(--amber); } .sev-dot.medium { background: var(--blue); } .sev-dot.low { background: var(--green); }
+.app-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; }
+.app-badge.confirmed { color: var(--green); border-color: rgba(97, 217, 139, .4); background: var(--green-dim); }
+.app-badge.potential { color: var(--amber); border-color: rgba(246, 185, 75, .4); background: var(--amber-dim); }
+.priority { min-width: 0; }
+.priority-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; color: var(--dim); margin-bottom: 4px; }
+.priority-top strong { color: var(--text); font-family: var(--mono); font-size: 11.5px; }
+.bar { height: 4px; background: #1a2a38; border-radius: 99px; overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
+.bar > span.critical { background: linear-gradient(90deg, var(--amber), var(--red)); }
+.bar > span.high { background: var(--amber); } .bar > span.medium { background: var(--blue); } .bar > span.low { background: var(--green); }
+.row-flags { display: flex; flex-wrap: wrap; gap: 4px; }
+.flag { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.flag.kev { color: var(--red); border-color: rgba(255, 111, 111, .4); background: var(--red-dim); }
+.flag.exploit { color: var(--amber); border-color: rgba(246, 185, 75, .4); background: var(--amber-dim); }
+.flag.edb { color: var(--blue); border-color: rgba(98, 174, 252, .4); background: var(--blue-dim); }
+.chev { color: var(--dim); }
+
+.empty { padding: 22px 14px; text-align: center; color: var(--dim); font-size: 12px; border: 1px dashed var(--line-2); border-radius: 10px; background: rgba(255,255,255,.01); }
+
+/* ---------- Exploit path ---------- */
+.exploit-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 14px; align-items: start; }
+.module-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #0c151e; }
+.module-card + .module-card { margin-top: 9px; }
+.module-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.module-name { font-family: var(--mono); font-size: 12px; font-weight: 650; color: var(--amber); word-break: break-word; }
+.module-title { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.module-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.check-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 11px; }
+.check-item { display: flex; align-items: flex-start; gap: 6px; font-size: 11px; color: var(--muted); line-height: 1.35; }
+.check-item .mark { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 800; margin-top: 1px; }
+.mark.ok { color: #052014; background: var(--green); } .mark.bad { color: #2a0707; background: var(--red); }
+.mark.warn { color: #2b1c03; background: var(--amber); } .mark.neutral { color: var(--muted); background: var(--panel-3); }
+.reasons { margin: 10px 0 0; padding-left: 16px; color: var(--dim); font-size: 11px; line-height: 1.5; }
+
+.proof-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #0c151e; }
+.proof-card.succeeded { border-color: rgba(97, 217, 139, .38); background: linear-gradient(160deg, rgba(97, 217, 139, .07), #0c151e 55%); }
+.proof-card.blocked, .proof-card.failed { border-color: rgba(255, 111, 111, .35); }
+.proof-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+.proof-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.proof-status.succeeded { color: var(--green); } .proof-status.failed, .proof-status.blocked { color: var(--red); }
+.proof-status.not_attempted, .proof-status.not_confirmed { color: var(--amber); }
+.proof-status .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+.canary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; color: var(--text); background: #081017; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin: 8px 0; word-break: break-all; }
+.canary b { color: var(--teal); font-weight: 600; }
+.code-block { background: #070d13; border: 1px solid var(--line); border-radius: 9px; padding: 10px 11px; font-family: var(--mono); font-size: 10.8px; line-height: 1.55; color: #b8ccdc; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; max-height: 210px; overflow-y: auto; }
+.gates { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.gate { display: flex; align-items: flex-start; gap: 7px; font-size: 11px; color: var(--muted); }
+.gate svg { flex: 0 0 auto; margin-top: 1px; color: var(--teal); }
+
+/* ---------- Excluded / sources ---------- */
+.excluded-list { display: flex; flex-direction: column; gap: 7px; }
+.excluded-item { display: grid; grid-template-columns: 140px 70px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: #0c151e; }
+.excluded-item .ex-id { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 600; }
+.excluded-item .ex-reason { font-size: 11px; color: var(--dim); line-height: 1.4; }
+.sources-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.sources-table th { text-align: left; color: var(--dim); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 0 10px 7px 0; border-bottom: 1px solid var(--line); font-weight: 650; }
+.sources-table td { padding: 9px 10px 9px 0; border-bottom: 1px solid rgba(29, 45, 60, .6); vertical-align: top; color: var(--muted); }
+.sources-table td:first-child { color: var(--text); font-weight: 650; white-space: nowrap; }
+.src-status { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.src-status.ok, .src-status.snapshot { color: var(--teal); } .src-status.offline { color: var(--blue); }
+.src-status.error, .src-status.partial { color: var(--red); } .src-status.skipped { color: var(--dim); }
+.notice { border: 1px solid rgba(246, 185, 75, .28); background: rgba(246, 185, 75, .06); color: #d8c69e; border-radius: 11px; padding: 12px 14px; font-size: 11.5px; line-height: 1.55; }
+.notice strong { color: var(--amber); }
+.notes-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 11.5px; line-height: 1.65; }
+.site-footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--dim); font-size: 11px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+/* ---------- Drawer ---------- */
+.drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 10, .66); backdrop-filter: blur(3px); z-index: 80; display: flex; justify-content: flex-end; }
+.drawer { width: min(620px, 100vw); height: 100%; overflow-y: auto; background: #0d1721; border-left: 1px solid var(--line-2); box-shadow: -30px 0 70px rgba(0,0,0,.45); animation: slidein .18s ease-out; }
+@keyframes slidein { from { transform: translateX(24px); opacity: .5; } to { transform: translateX(0); opacity: 1; } }
+.drawer-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; background: rgba(13, 23, 33, .95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.drawer-head h3 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.02em; }
+.drawer-head .sub { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+.drawer-close { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); color: var(--muted); display: grid; place-items: center; flex: 0 0 auto; }
+.drawer-close:hover { color: var(--text); background: var(--panel-3); }
+.drawer-body { padding: 16px 20px 30px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.detail-item { border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; background: #0a131c; }
+.detail-item .k { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 650; }
+.detail-item .v { font-size: 12px; color: var(--text); margin-top: 3px; word-break: break-word; }
+.drawer-body h4 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 18px 0 7px; font-weight: 700; }
+.drawer-body p { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0 0 8px; }
+.kv-list { display: flex; flex-direction: column; gap: 6px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; padding: 7px 9px; border-radius: 8px; background: #0a131c; border: 1px solid var(--line); }
+.kv span:first-child { color: var(--dim); flex: 0 0 auto; } .kv span:last-child { color: var(--text); text-align: right; word-break: break-word; }
+.link-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+
+/* ---------- Loading ---------- */
+.loading-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(4, 9, 14, .78); backdrop-filter: blur(4px); }
+.loading-box { width: min(420px, 90vw); background: #0f1a25; border: 1px solid var(--line-2); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); text-align: center; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #1c2e3e; border-top-color: var(--teal); margin: 0 auto 12px; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.loading-sub { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.error-box { border: 1px solid rgba(255, 111, 111, .4); background: var(--red-dim); color: #ffc9c9; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 10px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cve-row { grid-template-columns: 128px minmax(0, 1fr) 54px 90px 108px 12px; }
+  .cve-row .row-flags { display: none; }
+  .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .workspace, .exploit-grid { grid-template-columns: 1fr; }
+  .services-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; }
+  .gauge-wrap { flex-direction: row; justify-content: flex-start; gap: 18px; padding-right: 0; }
+  .top-finding { grid-template-columns: 1fr; }
+  .tf-side { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
+}
+@media (max-width: 680px) {
+  .content { padding: 16px 14px 40px; }
+  .topbar { padding: 10px 14px; }
+  .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline { grid-template-columns: 1fr 1fr; }
+  .services-panel { grid-template-columns: 1fr; }
+  .cve-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .cve-row .cve-desc, .cve-row .priority, .cve-row .app-badge, .cve-row .row-flags { display: none; }
+  .check-list, .detail-grid { grid-template-columns: 1fr; }
+  .excluded-item { grid-template-columns: 1fr; gap: 3px; }
+  .topbar-right .btn span { display: none; }
+}
+@media print {
+  body { background: #fff; color: #111; }
+  .sidebar, .topbar, .drawer-backdrop, .tf-actions, .toolbar, .site-footer .no-print { display: none !important; }
+  .shell { display: block; }
+  .content { max-width: none; padding: 0; }
+  .hero, .stat, .card, .service-card, .cve-row, .module-card, .proof-card, .notice { background: #fff !important; color: #111 !important; border-color: #ccc !important; box-shadow: none !important; }
+  .hero h1, .stat-value, .tf-title, .svc-name, .cve-id, .gauge-score { color: #111 !important; }
+  .hero-sub, .tf-desc, .cve-desc, .svc-prod, .stat-label, .stat-sub, .section-sub, .card-sub { color: #444 !important; }
+  .section { break-inside: avoid; }
+}
+</style>
+</head>
+<body class="static-report">
+<div id="app"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">This report requires JavaScript. A Markdown version is generated alongside it.</p></noscript>
+<script>window.__SCOPEPROOF_STATIC__ = true; window.__SCOPEPROOF_REPORT__ = {"schema_version":"1.0","tool":{"name":"ScopeProof","version":"1.0.0"},"scan_id":"demo-20261222T035222Z-f3eecd","generated_at":"2026-12-22T03:52:22Z","mode":"simulated","legal_notice":"ScopeProof is for authorized security testing only. You must own the target or have explicit, written permission to test it. Proof mode is check-gated, uses benign canary callbacks, and does not perform persistence, lateral movement, or post-exploitation.","authorization":{"attested":true,"scope":"single-host","exploit_opt_in":true,"simulated":true,"note":"Bundled fixture; no network traffic was generated."},"target":{"input":"lab-win2025.corp.test","ip":"192.0.2.10","hostname":"lab-win2025.corp.test","os_hint":"Windows Server 2025 Datacenter"},"host":{"hostname":"lab-win2025.corp.test","ip":"192.0.2.10","os_hint":"Windows Server 2025 Datacenter","platform":"windows","services":[{"port":80,"protocol":"tcp","state":"open","service":"http","product":"Microsoft IIS","version":"10.0","confidence":"high","method":"http","platform":"windows","banner":"Microsoft-IIS/10.0","evidence":["HTTP 200 OK","Server: Microsoft-IIS/10.0","X-Powered-By: ASP.NET","Title: IIS Windows Server"],"tls":null,"extra":{"http_status":200,"title":"IIS Windows Server","server":"Microsoft-IIS/10.0","x_powered_by":"ASP.NET"},"cpes":[{"cpe":"cpe:2.3:a:microsoft:internet_information_services:10.0:*:*:*:*:*:*:*","role":"service","source":"fingerprint","confidence":"high"},{"cpe":"cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*","role":"os","source":"os_hint","confidence":"high"},{"cpe":"cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*","role":"stack","source":"inference","confidence":"medium"}],"cves":[{"id":"CVE-2026-142748","description":"Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.","published":"2026-12-08","cvss":9.8,"severity":"CRITICAL","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","attack_vector":"NETWORK","cwe":["CWE-94"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 4 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[4],"via":"context","kev":{"date_added":"2026-12-09","due_date":"2026-12-12","vendor":"Microsoft","product":".NET Framework","name":"Microsoft .NET Framework Code Injection Vulnerability","ransomware":"Known","description":"Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.","source":"cisa-kev"},"epss":{"epss":0.9984,"percentile":0.99961,"date":"2026-12-21"},"exploit_modules":[{"fullname":"exploit/windows/iis/iis_nemesiis","name":"Microsoft IIS ASP.NET Dynamic Compilation Code Injection (NemesIIS)","type":"exploit","rank":"Excellent","rank_code":600,"platform":"Windows","arch":"x86, x64, cmd","rport":80,"autofilter_ports":[80,8080,443,8000,8888,8880,8008,3000,8443],"autofilter_services":["http","https"],"targets":["Automatic","Windows Command"],"check":true,"disclosure_date":"2026-12-08","description":"This module exploits CVE-2026-142748, a code injection vulnerability (\"NemesIIS\", CWE-94, CVSS 9.8) in the ASP.NET dynamic compilation pipeline of the .NET Framework, fixed in the 2026-12-08 cumulative updates. Classic ASP.NET compiles each .aspx page on first request and writes the page's physical path into #ExternalSource(\"...\") pragmas in the generated source without escaping it. When the application uses legacy path handling -- the default unless it targets .NET Framework 4.6.2 or later -- the request URI is m…","references":["CVE-2026-142748","CWE-CWE-94","URL-https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748","URL-https://www.slcyber.io/research/nemesiis-writeup","URL-https://www.vulncheck.com/blog/cve-2026-142748-nemesiis","URL-https://github.com/dinosn/CVE-2026-142748","URL-https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359"],"path":"modules/exploits/windows/iis/iis_nemesiis.rb","module_url":"https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/iis/iis_nemesiis.rb","source":"metasploit","port_match":true,"platform_match":"match","product_match":"match","applicability":"applicable","reasons":["Port 80 matches module port/service filter","Platform matches (windows)","Module title/path references the detected product","Module implements a safe check() routine"],"score":98,"cve_applicability":"confirmed"}],"exploitdb":[],"sources":["cisa-kev","epss","metasploit","nvd"],"priority_score":100.0,"priority_label":"critical","risk_factors":["CISA KEV: known exploited in the wild","Metasploit exploit module applicable/likely","Confirmed by NVD CPE configuration","EPSS 99.8% (100.0th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748","tags":["Patch","Vendor Advisory"]},{"url":"https://nemesiis.org","tags":["Third Party Advisory"]},{"url":"https://www.aikido.dev/blog/nemesiis","tags":["Third Party Advisory"]},{"url":"https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet","tags":["Mitigation","Third Party Advisory"]},{"url":"https://www.slcyber.io/research/nemesiis","tags":["Third Party Advisory"]},{"url":"https://cert-portal.siemens.com/productcert/html/ssa-135195.html","tags":["Third Party Advisory"]},{"url":"https://cert-portal.siemens.com/productcert/html/ssa-476645.html","tags":["Broken Link"]},{"url":"https://cert-portal.siemens.com/productcert/html/ssa-774070.html","tags":["Third Party Advisory"]}]},{"id":"CVE-2024-29059","description":".NET Framework Information Disclosure Vulnerability","published":"2024-03-23","cvss":7.5,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N","attack_vector":"NETWORK","cwe":["CWE-209"],"applicability":"potential","confidence":"medium","rationale":"Partial match: the vulnerable component matches, but a required platform/context CPE (for example OS or runtime) was not confirmed.","matched_cpes":[],"matched_configs":[],"via":"context","kev":{"date_added":"2025-02-04","due_date":"2025-02-25","vendor":"Microsoft","product":".NET Framework","name":"Microsoft .NET Framework Information Disclosure Vulnerability","ransomware":"Unknown","description":"Microsoft .NET Framework contains an information disclosure vulnerability that exposes the ObjRef URI to an attacker, ultimately enabling remote code execution.","source":"cisa-kev"},"epss":{"epss":0.98624,"percentile":0.99924,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["cisa-kev","epss","nvd"],"priority_score":76.9,"priority_label":"high","risk_factors":["CISA KEV: known exploited in the wild","EPSS 98.6% (99.9th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-29059","tags":["Vendor Advisory"]},{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-29059","tags":["Vendor Advisory"]},{"url":"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-29059","tags":["US Government Resource"]}]},{"id":"CVE-2026-85363","description":"Integer overflow or wraparound in .NET Framework allows an unauthorized attacker to elevate privileges over a network.","published":"2026-10-13","cvss":9.8,"severity":"CRITICAL","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","attack_vector":"NETWORK","cwe":["CWE-190"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 6 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[6],"via":"context","kev":null,"epss":{"epss":0.00841,"percentile":0.59726,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":66.9,"priority_label":"high","risk_factors":["Confirmed by NVD CPE configuration","EPSS 0.8% (59.7th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85363","tags":["Vendor Advisory","Patch"]}]},{"id":"CVE-2026-47304","description":"Improper verification of cryptographic signature in .NET allows an unauthorized attacker to bypass a security feature over a network.","published":"2026-07-14","cvss":9.8,"severity":"CRITICAL","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","attack_vector":"NETWORK","cwe":["CWE-345","CWE-347"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 3 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[3],"via":"context","kev":null,"epss":{"epss":0.00267,"percentile":0.19608,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":66.8,"priority_label":"high","risk_factors":["Confirmed by NVD CPE configuration","EPSS 0.3% (19.6th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-47304","tags":["Patch","Vendor Advisory"]}]},{"id":"CVE-2026-96224","description":"Out-of-bounds write in .NET allows an unauthorized attacker to execute code over a network.","published":"2026-10-13","cvss":8.8,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H","attack_vector":"NETWORK","cwe":["CWE-787"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 5 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[5],"via":"context","kev":null,"epss":{"epss":0.00743,"percentile":0.56508,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":60.9,"priority_label":"high","risk_factors":["Confirmed by NVD CPE configuration","EPSS 0.7% (56.5th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96224","tags":["Vendor Advisory","Patch"]}]},{"id":"CVE-2026-84008","description":"Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.","published":"2026-10-13","cvss":7.5,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H","attack_vector":"NETWORK","cwe":["CWE-407"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 5 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[5],"via":"context","kev":null,"epss":{"epss":0.00969,"percentile":0.63686,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":53.1,"priority_label":"medium","risk_factors":["Confirmed by NVD CPE configuration","EPSS 1.0% (63.7th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84008","tags":["Vendor Advisory"]}]},{"id":"CVE-2026-96958","description":"Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.","published":"2026-10-13","cvss":7.5,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H","attack_vector":"NETWORK","cwe":["CWE-407"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 4 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[4],"via":"context","kev":null,"epss":{"epss":0.01203,"percentile":0.69888,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":53.1,"priority_label":"medium","risk_factors":["Confirmed by NVD CPE configuration","EPSS 1.2% (69.9th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96958","tags":["Vendor Advisory"]}]},{"id":"CVE-2026-96959","description":"Allocation of resources without limits or throttling in .NET allows an unauthorized attacker to deny service over a network.","published":"2026-10-13","cvss":7.5,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H","attack_vector":"NETWORK","cwe":["CWE-770"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 4 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[4],"via":"context","kev":null,"epss":{"epss":0.00969,"percentile":0.63685,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":53.1,"priority_label":"medium","risk_factors":["Confirmed by NVD CPE configuration","EPSS 1.0% (63.7th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96959","tags":["Vendor Advisory"]}]},{"id":"CVE-2026-96960","description":"Asymmetric resource consumption (amplification) in .NET allows an unauthorized attacker to deny service over a network.","published":"2026-10-13","cvss":7.5,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H","attack_vector":"NETWORK","cwe":["CWE-405"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 4 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[4],"via":"context","kev":null,"epss":{"epss":0.01203,"percentile":0.69888,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":53.1,"priority_label":"medium","risk_factors":["Confirmed by NVD CPE configuration","EPSS 1.2% (69.9th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96960","tags":["Vendor Advisory"]}]},{"id":"CVE-2026-97788","description":"Observable discrepancy in Active Directory Federation Services (AD FS) allows an unauthorized attacker to disclose information over a network.","published":"2026-10-13","cvss":7.5,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N","attack_vector":"NETWORK","cwe":["CWE-203"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 4 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[4],"via":"context","kev":null,"epss":{"epss":0.00876,"percentile":0.60823,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":53.1,"priority_label":"medium","risk_factors":["Confirmed by NVD CPE configuration","EPSS 0.9% (60.8th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-97788","tags":["Vendor Advisory"]}]},{"id":"CVE-2026-97801","description":"Improper validation of specified type of input in .NET Framework allows an unauthorized attacker to perform tampering over a network.","published":"2026-10-13","cvss":7.5,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N","attack_vector":"NETWORK","cwe":["CWE-1287"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 3 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[3],"via":"context","kev":null,"epss":{"epss":0.00718,"percentile":0.55605,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":53.1,"priority_label":"medium","risk_factors":["Confirmed by NVD CPE configuration","EPSS 0.7% (55.6th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-97801","tags":["Vendor Advisory"]}]},{"id":"CVE-2026-96222","description":"Improper certificate validation in Active Directory Federation Services (AD FS) allows an unauthorized attacker to perform spoofing over a network.","published":"2026-10-13","cvss":7.4,"severity":"HIGH","vector":"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N","attack_vector":"NETWORK","cwe":["CWE-295"],"applicability":"confirmed","confidence":"high","rationale":"Confirmed: NVD configuration 7 is satisfied with version-specific criteria for cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*.","matched_cpes":["cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*"],"matched_configs":[7],"via":"context","kev":null,"epss":{"epss":0.00586,"percentile":0.49607,"date":"2026-12-21"},"exploit_modules":[],"exploitdb":[],"sources":["epss","nvd"],"priority_score":52.5,"priority_label":"medium","risk_factors":["Confirmed by NVD CPE configuration","EPSS 0.6% (49.6th percentile)"],"references":[{"url":"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96222","tags":["Vendor Advisory"]}]}],"exploit_modules":[{"fullname":"exploit/windows/iis/iis_nemesiis","name":"Microsoft IIS ASP.NET Dynamic Compilation Code Injection (NemesIIS)","type":"exploit","rank":"Excellent","rank_code":600,"platform":"Windows","arch":"x86, x64, cmd","rport":80,"autofilter_ports":[80,8080,443,8000,8888,8880,8008,3000,8443],"autofilter_services":["http","https"],"targets":["Automatic","Windows Command"],"check":true,"disclosure_date":"2026-12-08","description":"This module exploits CVE-2026-142748, a code injection vulnerability (\"NemesIIS\", CWE-94, CVSS 9.8) in the ASP.NET dynamic compilation pipeline of the .NET Framework, fixed in the 2026-12-08 cumulative updates. Classic ASP.NET compiles each .aspx page on first request and writes the page's physical path into #ExternalSource(\"...\") pragmas in the generated source without escaping it. When the application uses legacy path handling -- the default unless it targets .NET Framework 4.6.2 or later -- the request URI is m…","references":["CVE-2026-142748","CWE-CWE-94","URL-https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748","URL-https://www.slcyber.io/research/nemesiis-writeup","URL-https://www.vulncheck.com/blog/cve-2026-142748-nemesiis","URL-https://github.com/dinosn/CVE-2026-142748","URL-https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359"],"path":"modules/exploits/windows/iis/iis_nemesiis.rb","module_url":"https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/iis/iis_nemesiis.rb","source":"metasploit","port_match":true,"platform_match":"match","product_match":"match","applicability":"applicable","reasons":["Port 80 matches module port/service filter","Platform matches (windows)","Module title/path references the detected product","Module implements a safe check() routine"],"score":98,"cve_applicability":"confirmed","cve":"CVE-2026-142748"}],"excluded_cves":[{"id":"CVE-2020-0646","cvss":9.8,"severity":"CRITICAL","kev":true,"module_count":1,"reason":"Not applicable: version/platform mismatch. NVD criteria target microsoft:.net_framework:3.0, microsoft:.net_framework:3.5, microsoft:.net_framework:4.6.2, microsoft:.net_framework:4.7 (+7 more); detected microsoft:internet_information_services:10.0, microsoft:windows_server_2025:-, microsoft:.net_framework:4.8.1.","description":"A remote code execution vulnerability exists when the Microsoft .NET Framework fails to validate input properly, aka '.NET Framework Remote Code Execution Injection Vulnerability'."},{"id":"CVE-2014-0257","cvss":9.3,"severity":"CRITICAL","kev":false,"module_count":1,"reason":"Not applicable: version/platform mismatch. NVD criteria target microsoft:.net_framework:1.0, microsoft:.net_framework:1.1, microsoft:.net_framework:2.0, microsoft:.net_framework:3.5 (+4 more); detected microsoft:internet_information_services:10.0, microsoft:windows_server_2025:-, microsoft:.net_framework:4.8.1.","description":"Microsoft .NET Framework 1.0 SP3, 1.1 SP1, 2.0 SP2, 3.5, 3.5.1, 4, 4.5, and 4.5.1 does not properly determine whether it is safe to execute a method, which allows remote attackers to execute arbitrary code via (1) a crafted web site or (2) a crafted .NET Framework application that exposes a COM server endpoint, aka \"T…"},{"id":"CVE-2017-7269","cvss":9.8,"severity":"CRITICAL","kev":true,"module_count":1,"reason":"Not applicable: version/platform mismatch. NVD criteria target microsoft:internet_information_services:6.0; detected microsoft:internet_information_services:10.0, microsoft:windows_server_2025:-, microsoft:.net_framework:4.8.1.","description":"Buffer overflow in the ScStoragePathFromUrl function in the WebDAV service in Internet Information Services (IIS) 6.0 in Microsoft Windows Server 2003 R2 allows remote attackers to execute arbitrary code via a long header beginning with \"If: \u003chttp://\" in a PROPFIND request, as exploited in the wild in July or August 2…"},{"id":"CVE-2010-3972","cvss":10.0,"severity":"CRITICAL","kev":false,"module_count":1,"reason":"Not applicable: version/platform mismatch. NVD criteria target microsoft:internet_information_services:7.5; detected microsoft:internet_information_services:10.0, microsoft:windows_server_2025:-, microsoft:.net_framework:4.8.1.","description":"Heap-based buffer overflow in the TELNET_STREAM_CONTEXT::OnSendData function in ftpsvc.dll in Microsoft FTP Service 7.0 and 7.5 for Internet Information Services (IIS) 7.0, and IIS 7.5, allows remote attackers to execute arbitrary code or cause a denial of service (daemon crash) via a crafted FTP command, aka \"IIS FTP…"},{"id":"CVE-2009-1122","cvss":7.5,"severity":"HIGH","kev":false,"module_count":2,"reason":"Not applicable: version/platform mismatch. NVD criteria target microsoft:internet_information_services:5.0; detected microsoft:internet_information_services:10.0, microsoft:windows_server_2025:-, microsoft:.net_framework:4.8.1.","description":"The WebDAV extension in Microsoft Internet Information Services (IIS) 5.0 on Windows 2000 SP4 does not properly decode URLs, which allows remote attackers to bypass authentication, and possibly read or create files, via a crafted HTTP request, aka \"IIS 5.0 WebDAV Authentication Bypass Vulnerability,\" a different vulne…"}],"excluded_count":5,"risk_score":100.0,"risk_label":"critical","notes":["Runtime stack CPE (cpe:2.3:a:microsoft:.net_framework:4.8.1:*:*:*:*:*:*:*) is inferred from the OS hint, not directly fingerprinted."]},{"port":445,"protocol":"tcp","state":"open","service":"smb","product":"Microsoft SMB","version":"","confidence":"medium","method":"smb-negotiate","platform":"windows","banner":"SMB negotiate response (SMB2/3)","evidence":["SMB2 negotiate response","SMB dialect 3.1.1 supported"],"tls":null,"extra":{"dialect":"3.1.1"},"cpes":[{"cpe":"cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*","role":"os","source":"os_hint","confidence":"high"}],"cves":[],"exploit_modules":[],"excluded_cves":[],"excluded_count":0,"risk_score":0.0,"risk_label":"none","notes":[]},{"port":3389,"protocol":"tcp","state":"open","service":"rdp","product":"Microsoft RDP","version":"","confidence":"medium","method":"rdp-negotiate","platform":"windows","banner":"RDP negotiation response (X.224)","evidence":["X.224 connection confirm","RDP negotiation response"],"tls":null,"extra":{},"cpes":[{"cpe":"cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*","role":"os","source":"os_hint","confidence":"high"}],"cves":[],"exploit_modules":[],"excluded_cves":[],"excluded_count":0,"risk_score":0.0,"risk_label":"none","notes":[]},{"port":5985,"protocol":"tcp","state":"open","service":"winrm","product":"Microsoft HTTPAPI (http.sys)","version":"2.0","confidence":"medium","method":"http","platform":"windows","banner":"Microsoft-HTTPAPI/2.0","evidence":["HTTP 405 Method Not Allowed","Server: Microsoft-HTTPAPI/2.0","Port 5985 is WinRM over HTTP"],"tls":null,"extra":{"http_status":405,"server":"Microsoft-HTTPAPI/2.0"},"cpes":[{"cpe":"cpe:2.3:o:microsoft:windows_server_2025:-:*:*:*:*:*:*:*","role":"os","source":"os_hint","confidence":"high"}],"cves":[],"exploit_modules":[],"excluded_cves":[],"excluded_count":0,"risk_score":0.0,"risk_label":"none","notes":[]}]},"summary":{"open_ports":4,"services":4,"cves_total":12,"cves_confirmed":11,"cves_potential":1,"kev_count":2,"exploit_modules":1,"applicable_modules":1,"proofs_attempted":1,"proofs_succeeded":1,"proofs_simulated":1,"risk_score":100.0,"risk_label":"critical","top_cve":{"id":"CVE-2026-142748","cvss":9.8,"priority_score":100.0,"applicability":"confirmed","kev":true},"elapsed_ms":11,"mode":"simulated"},"exploitation":{"requested":true,"attempted":true,"simulated":true,"status":"succeeded","attempts":[{"attempt_id":"proof-20261222T035222Z-52a9c8","cve":"CVE-2026-142748","module":"exploit/windows/iis/iis_nemesiis","module_name":"Microsoft IIS ASP.NET Dynamic Compilation Code Injection (NemesIIS)","target":"192.0.2.10","port":80,"service":"http","mode":"simulated-proof","simulated":true,"status":"succeeded","notes":"SIMULATED for portfolio demo: no packets were sent and no host was accessed. In a live authorized run this requires msfconsole, a vulnerable check() result, and a canary callback.","check":{"status":"vulnerable","note":"Simulated module check() result.","exit_code":0,"output_excerpt":"[+] 192.0.2.10:80 - The target is vulnerable. (simulated)"},"proof":{"status":"succeeded","proof_token":"SCOPEPROOF-DEMO-477C29","canary":"SCOPEPROOF-DEMO-477C29","callback_received":true,"callback_source":"192.0.2.10","exit_code":0,"command":"powershell -NoProfile -Command Invoke-WebRequest -UseBasicParsing http://192.0.2.10:8888/SCOPEPROOF-DEMO-477C29","output_excerpt":"[+] The target fetched the payload\n[*] Simulated canary callback received from 192.0.2.10: SCOPEPROOF-DEMO-477C29","handoff_script":"use exploit/windows/iis/iis_nemesiis\nset RHOSTS 192.0.2.10\nset RPORT 80\nset SSL false\nset VERBOSE true\nset TARGET Windows Command\nset PAYLOAD cmd/windows/generic\nset CMD powershell -NoProfile -Command Invoke-WebRequest -UseBasicParsing http://192.0.2.10:8888/SCOPEPROOF-DEMO-477C29\nset ExitOnSession false\nexploit -z\nexit -y\n"},"canary":"SCOPEPROOF-DEMO-477C29","timestamp":"2026-12-22T03:52:22Z","duration_ms":3991,"safety":"Check-first gate; benign callback canary; no shell, persistence, or post-exploitation."}]},"sources":[{"name":"nvd","status":"snapshot","detail":"NVD 2.0 API snapshot (17 normalized records; .NET Framework + IIS products)"},{"name":"cisa-kev","status":"snapshot","detail":"CISA KEV catalog 2026.12.18 (1861 entries)"},{"name":"epss","status":"snapshot","detail":"FIRST EPSS scores fetched at build time"},{"name":"metasploit","status":"snapshot","detail":"Rapid7 modules_metadata_base.json (7298 modules indexed)"},{"name":"exploitdb","status":"snapshot","detail":"Exploit-DB files_exploits.csv index"}],"warnings":["SIMULATED FIXTURE: scan data is bundled for demonstration; no packets were sent to 192.0.2.10 (TEST-NET-1, reserved for documentation).","OS hint 'Windows Server 2025 Datacenter' comes from lab metadata; unauthenticated remote OS detection is not guaranteed.","IIS 10.0 fingerprints are banner-derived; .NET Framework 4.8.1 is inferred as the in-box runtime for Windows Server 2025.","ScopeProof is for authorized security testing only. You must own the target or have explicit, written permission to test it. Proof mode is check-gated, uses benign canary callbacks, and does not perform persistence, lateral movement, or post-exploitation."],"audit":[{"ts":"2026-12-22T03:52:22Z","event":"demo_start","scenario":"nemesiis","simulated":true},{"ts":"2026-12-22T03:52:22Z","event":"demo_correlated","services":4,"cves":12},{"ts":"2026-12-22T03:52:22Z","event":"demo_proof_simulated","cve":"CVE-2026-142748","module":"exploit/windows/iis/iis_nemesiis"}],"pipeline":[{"step":"discover","label":"Port discovery","detail":"100 ports tested","duration_ms":0},{"step":"fingerprint","label":"Service fingerprinting","detail":"4 open services","duration_ms":0},{"step":"correlate","label":"Multi-source correlation","detail":"17 CVEs evaluated","duration_ms":9},{"step":"assess","label":"Applicability assessment","detail":"Stack-aware NVD CPE + module matching","duration_ms":0},{"step":"prove","label":"Proof of execution","detail":"Simulated check + canary (no packets sent)","duration_ms":3991}]};</script>
+<script>(function () {
+  "use strict";
+
+  const STATIC = !!window.__SCOPEPROOF_STATIC__;
+  const state = {
+    report: null,
+    scenarios: [],
+    scenario: "nemesiis",
+    servicePort: null,
+    cveId: null,
+    filter: "all",
+    query: "",
+    loading: false,
+    loadingTitle: "",
+    loadingSub: "",
+    error: "",
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function safeUrl(url) {
+    return /^https?:\/\//i.test(String(url || "")) ? esc(url) : "#";
+  }
+  function num(v, fallback) { return v == null || v === "" ? (fallback == null ? "—" : fallback) : v; }
+  function pct(v) { return Math.round((Number(v) || 0) * 100); }
+  function nvdUrl(id) { return "https://nvd.nist.gov/vuln/detail/" + encodeURIComponent(id); }
+
+  const ICONS = {
+    shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+    link: '<path d="M10 14a4 4 0 010-5.7l2-2a4 4 0 015.7 5.7l-1 1"/><path d="M14 10a4 4 0 010 5.7l-2 2A4 4 0 016.3 12l1-1"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    alert: '<path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17h.01"/>',
+    terminal: '<path d="M4 6h16v12H4z"/><path d="M8 10l2.5 2L8 14M13 14h3"/>',
+    database: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+    server: '<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    external: '<path d="M14 5h5v5M19 5l-8 8"/><path d="M11 6H6v12h12v-5"/>',
+    flame: '<path d="M12 3c1 3 4 4.5 4 8a4 4 0 01-8 0c0-1.2.5-2 1-3 .5 1.5 1.5 2 2 2 .5-2-.5-4 1-7z"/>',
+    bolt: '<path d="M13 2L5 13h6l-1 9 8-12h-6l1-8z"/>',
+    file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    play: '<path d="M7 4l12 8-12 8V4z"/>',
+    download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+    printer: '<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',
+    cpu: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  };
+  function icon(name, size) {
+    const s = size || 16;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.shield) + "</svg>";
+  }
+
+  function topService(report) {
+    return (report.host.services || []).slice().sort((a, b) => (b.risk_score || 0) - (a.risk_score || 0))[0] || null;
+  }
+  function currentService() {
+    if (!state.report) return null;
+    const svcs = state.report.host.services || [];
+    return svcs.find((s) => s.port === state.servicePort) || topService(state.report);
+  }
+  function allFindings(report) {
+    return (report.host.services || []).flatMap((s) => (s.cves || []).map((c) => ({ cve: c, service: s })));
+  }
+  function topFinding(report) {
+    const all = allFindings(report).sort((a, b) => (b.cve.priority_score || 0) - (a.cve.priority_score || 0));
+    return all[0] || null;
+  }
+  function findCve(cveId, port) {
+    const svcs = state.report.host.services || [];
+    for (const s of svcs) {
+      if (port && s.port !== port) continue;
+      const c = (s.cves || []).find((x) => x.id === cveId);
+      if (c) return { cve: c, service: s };
+    }
+    return null;
+  }
+  function reportTitle(report) {
+    const svc = topService(report);
+    const os = report.host.os_hint || "";
+    if (svc && svc.product && svc.product !== "unknown") {
+      return (svc.product + (svc.version ? " " + svc.version : "") + (os ? " on " + os : "")).replace(/^Microsoft IIS/, "IIS");
+    }
+    return report.target.hostname || report.target.input || report.target.ip || "Scan report";
+  }
+  function reportSubtitle(report) {
+    if (report.mode === "simulated") {
+      return "Simulated portfolio scenario. Stack-aware NVD configuration matching links the fingerprinted service stack to applicable CVEs and exploit modules, then demonstrates a check-gated canary proof. No packets were sent and no host was accessed.";
+    }
+    if (report.mode === "offline") {
+      return "Offline live scan: TCP discovery and fingerprinting ran against the authorized target, while correlation used the bundled seed catalog and local cache only.";
+    }
+    return "Live single-host assessment. Discovery and fingerprinting ran against the authorized target; correlation combined NVD, CISA KEV, EPSS, Metasploit metadata, and Exploit-DB.";
+  }
+
+  // ---------- Shell ----------
+  function renderShell(r) {
+    const mode = (r.mode || "live").toLowerCase();
+    const title = reportTitle(r);
+    return (
+      '<div class="shell">' +
+        renderSidebar(r) +
+        '<div class="main">' +
+          '<header class="topbar">' +
+            '<div class="topbar-left"><div class="crumb">' +
+              '<span>Reports</span><span class="sep">/</span><strong>' + esc(r.target.hostname || r.target.input || r.target.ip) + '</strong>' +
+              '<span class="mode-badge ' + esc(mode) + '">' + esc(mode === "simulated" ? "Simulation" : mode) + '</span>' +
+            '</div></div>' +
+            '<div class="topbar-right">' +
+              '<button class="btn btn-ghost btn-sm" onclick="SP.downloadJson()" title="Download report JSON">' + icon("download", 14) + '<span>Export JSON</span></button>' +
+              '<button class="btn btn-ghost btn-sm" onclick="SP.print()" title="Print or save as PDF">' + icon("printer", 14) + '<span>Print / PDF</span></button>' +
+            '</div>' +
+          '</header>' +
+          '<div class="content">' +
+            (state.error ? '<div class="app-error">' + esc(state.error) + '</div>' : '') +
+            renderHero(r, title) +
+            renderStats(r) +
+            renderTopFinding(r) +
+            '<section class="section" id="findings-section">' + renderWorkspace(r) + '</section>' +
+            '<section class="section" id="exploit-section">' + renderExploit(r) + '</section>' +
+            renderSources(r) +
+            '<footer class="site-footer"><span>ScopeProof v' + esc((r.tool || {}).version || "") + ' · ' + esc(r.legal_notice || "") + '</span><span class="no-print">Report schema ' + esc(r.schema_version || "1.0") + '</span></footer>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div id="drawer-root"></div>' +
+      (state.loading ? renderLoading() : "")
+    );
+  }
+
+  function renderSidebar(r) {
+    const mode = (r.mode || "live").toLowerCase();
+    let gui = "";
+    if (!STATIC) {
+      gui =
+        '<div class="side-block gui-only">' +
+          '<div class="side-title">Demo scenarios</div>' +
+          '<div class="scenario-list">' +
+            (state.scenarios.length ? state.scenarios.map((sc) =>
+              '<button class="scenario-btn ' + (state.scenario === sc.id ? "active" : "") + '" onclick="SP.runDemo(\'' + esc(sc.id) + '\')">' +
+                '<span class="sc-dot"></span><span><span class="sc-name">' + esc(sc.title) + '</span><span class="sc-sub">' + esc(sc.subtitle) + '</span></span>' +
+              '</button>').join("") :
+              '<button class="scenario-btn active" onclick="SP.runDemo(\'nemesiis\')"><span class="sc-dot"></span><span><span class="sc-name">IIS 10.0 · NemesIIS</span><span class="sc-sub">Windows Server 2025 · CVE-2026-142748</span></span></button>') +
+          '</div>' +
+        '</div>' +
+        '<div class="side-block gui-only">' +
+          '<div class="side-title">Live scan (authorized only)</div>' +
+          '<form class="scan-form" onsubmit="SP.runScan(event)">' +
+            '<div class="field"><label for="target-input">Target host or IP</label><input id="target-input" name="target" type="text" placeholder="127.0.0.1 or lab.example.test" autocomplete="off" spellcheck="false"></div>' +
+            '<div class="field-row">' +
+              '<div class="field"><label for="ports-input">Ports</label><input id="ports-input" name="ports" type="text" value="top100" autocomplete="off" spellcheck="false"></div>' +
+              '<div class="field"><label for="os-input">OS hint</label><input id="os-input" name="os_hint" type="text" placeholder="Ubuntu 20.04" autocomplete="off"></div>' +
+            '</div>' +
+            '<label class="checkbox-row"><input type="checkbox" id="auth-check" name="authorized"><span>I own this target or have <strong>written permission</strong> to test it. I understand the GUI runs discovery and correlation only, not exploitation.</span></label>' +
+            '<label class="checkbox-row"><input type="checkbox" name="offline"><span>Offline intel (bundled seed only, no NVD/KEV download)</span></label>' +
+            '<button class="btn btn-primary btn-block" type="submit">' + icon("search", 14) + ' Run live scan</button>' +
+            '<div class="hint">Live scans may take 30–60s on a first run because NVD requests are rate-limited without an API key. Proof attempts stay CLI-only and are check-gated.</div>' +
+          '</form>' +
+        '</div>' +
+        '<div class="side-block gui-only">' +
+          '<div class="side-title">Load a report</div>' +
+          '<label class="btn btn-ghost btn-block file-btn">' + icon("file", 14) + ' Open report JSON<input type="file" accept="application/json,.json" onchange="SP.loadFile(event)"></label>' +
+        '</div>';
+    }
+    const nav =
+      '<div class="side-block">' +
+        '<div class="side-title">In this report</div>' +
+        '<div class="scenario-list">' +
+          '<a class="scenario-btn" href="#top" style="text-decoration:none"><span class="sc-dot"></span><span><span class="sc-name">Overview</span><span class="sc-sub">Risk, pipeline and top finding</span></span></a>' +
+          '<a class="scenario-btn" href="#findings-section" style="text-decoration:none"><span class="sc-dot"></span><span><span class="sc-name">Services &amp; findings</span><span class="sc-sub">Per-port CVE assessment</span></span></a>' +
+          '<a class="scenario-btn" href="#exploit-section" style="text-decoration:none"><span class="sc-dot"></span><span><span class="sc-name">Exploit path</span><span class="sc-sub">Applicable modules and proof</span></span></a>' +
+          '<a class="scenario-btn" href="#sources-section" style="text-decoration:none"><span class="sc-dot"></span><span><span class="sc-name">Sources &amp; limits</span><span class="sc-sub">Evidence provenance</span></span></a>' +
+        '</div>' +
+      '</div>';
+    const staticInfo = STATIC ?
+      '<div class="side-block static-only"><div class="side-title">Report snapshot</div>' +
+      '<div class="kv-list"><div class="kv"><span>Scan ID</span><span>' + esc(r.scan_id) + '</span></div>' +
+      '<div class="kv"><span>Generated</span><span>' + esc(r.generated_at) + '</span></div>' +
+      '<div class="kv"><span>Mode</span><span>' + esc(mode.toUpperCase()) + '</span></div></div></div>' : "";
+    return (
+      '<aside class="sidebar">' +
+        '<div class="brand"><div class="brand-mark">' + icon("shield", 22) + '</div><div><div class="brand-name">ScopeProof</div><div class="brand-sub">Recon · Correlate · Prove</div></div></div>' +
+        gui + staticInfo + nav +
+        '<div class="side-footer"><strong>Authorized testing only.</strong> Proof mode is opt-in, check-gated, and limited to a benign callback canary. No persistence, lateral movement, or post-exploitation.</div>' +
+      '</aside>'
+    );
+  }
+
+  function renderHero(r, title) {
+    const s = r.summary;
+    const label = (s.risk_label || "none").toLowerCase();
+    const score = Number(s.risk_score) || 0;
+    const rCircle = 54, circ = 2 * Math.PI * rCircle, offset = circ * (1 - Math.min(100, score) / 100);
+    const colors = { critical: "#ff6f6f", high: "#f6b94b", medium: "#62aefc", low: "#61d98b", none: "#61d98b" };
+    const top = topFinding(r);
+    const chips = [];
+    if (top) {
+      const c = top.cve;
+      chips.push('<span class="chip red">' + icon("flame", 11) + ' Top ' + esc(c.id) + '</span>');
+      if (c.kev) chips.push('<span class="chip red">CISA KEV</span>');
+      if (c.epss) chips.push('<span class="chip amber">EPSS ' + pct(c.epss.epss) + '%</span>');
+      const mod = (c.exploit_modules || []).find((m) => m.type === "exploit" && (m.applicability === "applicable" || m.applicability === "likely"));
+      if (mod) chips.push('<span class="chip amber">' + icon("bolt", 11) + ' Applicable module</span>');
+    }
+    if (r.mode === "simulated") chips.push('<span class="chip amber">Simulated proof · no packets sent</span>');
+    const steps = (r.pipeline || []).slice(0, 5);
+    return (
+      '<section class="hero" id="top">' +
+        '<div class="hero-main">' +
+          '<div class="eyebrow">' + (r.mode === "simulated" ? "Simulated case study" : r.mode === "offline" ? "Offline live scan" : "Live assessment") + '</div>' +
+          '<h1>' + esc(title) + '</h1>' +
+          '<p class="hero-sub">' + esc(reportSubtitle(r)) + '</p>' +
+          '<div class="hero-meta">' +
+            '<span>' + icon("target", 13) + ' <strong>' + esc(r.target.ip || "") + '</strong></span>' +
+            '<span>' + icon("server", 13) + ' ' + esc(r.host.hostname || r.target.input || "single host") + '</span>' +
+            '<span>' + icon("cpu", 13) + ' ' + esc(r.host.os_hint || "OS hint not supplied") + '</span>' +
+            '<span>' + icon("eye", 13) + ' ' + esc(r.mode === "simulated" ? "Fixture data" : "Observed on target") + '</span>' +
+          '</div>' +
+          '<div class="chips">' + chips.join("") + '</div>' +
+          '<div class="pipeline">' + steps.map((st, i) =>
+            '<div class="pipe-step done"><div class="pipe-num">' + (i + 1) + '</div><div class="pipe-body"><div class="pipe-title">' + esc(st.label) + '</div><div class="pipe-detail">' + esc(st.detail) + '</div></div></div>').join("") + '</div>' +
+        '</div>' +
+        '<div class="gauge-wrap"><div class="gauge">' +
+          '<svg width="138" height="138" viewBox="0 0 138 138"><circle class="gauge-track" cx="69" cy="69" r="' + rCircle + '" fill="none" stroke-width="10"/>' +
+          '<circle class="gauge-fill" cx="69" cy="69" r="' + rCircle + '" fill="none" stroke-width="10" stroke="' + (colors[label] || colors.none) + '" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"/></svg>' +
+          '<div class="gauge-center"><div class="gauge-score">' + esc(score) + '</div><div class="gauge-of">out of 100</div></div>' +
+        '</div><div class="gauge-label ' + esc(label) + '">' + esc(label) + ' risk</div></div>' +
+      '</section>'
+    );
+  }
+
+  function renderStats(r) {
+    const s = r.summary;
+    const proofSub = s.proofs_attempted ? (s.proofs_simulated ? "Simulated canary proof" : "Check-gated canary") : "Not requested";
+    const cards = [
+      { cls: "teal", icon: "server", label: "Open ports", value: s.open_ports, sub: s.services + " services fingerprinted" },
+      { cls: "red", icon: "alert", label: "Confirmed CVEs", value: s.cves_confirmed, sub: s.cves_total + " matched · " + s.cves_potential + " potential" },
+      { cls: "amber", icon: "flame", label: "CISA KEV", value: s.kev_count, sub: "Known exploited in the wild" },
+      { cls: "blue", icon: "bolt", label: "Exploit modules", value: s.applicable_modules, sub: s.exploit_modules + " total modules matched" },
+      { cls: "green", icon: "terminal", label: "Proof of execution", value: s.proofs_succeeded + '<small>/' + s.proofs_attempted + '</small>', sub: proofSub },
+    ];
+    return '<section class="grid-5">' + cards.map((c) =>
+      '<div class="stat ' + c.cls + '"><div class="stat-top"><span class="stat-label">' + c.label + '</span>' + icon(c.icon, 16) + '</div>' +
+      '<div class="stat-value">' + c.value + '</div><div class="stat-sub">' + esc(c.sub) + '</div></div>').join("") + '</section>';
+  }
+
+  function renderTopFinding(r) {
+    const top = topFinding(r);
+    if (!top) {
+      return '<section class="section"><div class="card"><div class="card-title">No CVE matches</div><div class="card-sub">The fingerprinted stack did not match any CVE in the evaluated intelligence set. Check the notes and limitations below before drawing conclusions.</div></div></section>';
+    }
+    const c = top.cve, svc = top.service;
+    const mods = (c.exploit_modules || []).filter((m) => m.type === "exploit" && (m.applicability === "applicable" || m.applicability === "likely"));
+    const flags = [];
+    if (c.kev) flags.push('<span class="chip red">' + icon("flame", 11) + ' CISA KEV · added ' + esc(c.kev.date_added || "—") + '</span>');
+    if (c.epss) flags.push('<span class="chip amber">EPSS ' + pct(c.epss.epss) + '% · ' + pct(c.epss.percentile) + 'th percentile</span>');
+    flags.push('<span class="chip ' + (c.applicability === "confirmed" ? "teal" : "amber") + '">' + esc(c.applicability) + ' applicability</span>');
+    if (mods.length) flags.push('<span class="chip amber">' + icon("bolt", 11) + ' ' + esc(mods[0].fullname) + '</span>');
+    return (
+      '<section class="section"><div class="card top-finding">' +
+        '<div class="tf-main">' +
+          '<div class="tf-kicker">' + icon("alert", 14) + ' Top finding · port ' + esc(svc.port) + '/tcp · ' + esc(svc.product) + ' ' + esc(svc.version) + '</div>' +
+          '<h2 class="tf-title">' + esc(c.id) + ' <span style="font-weight:500;color:var(--muted);font-size:14px">' + esc(c.severity || "") + ' · CVSS ' + esc(num(c.cvss)) + '</span></h2>' +
+          '<p class="tf-desc">' + esc(c.description) + '</p>' +
+          '<div class="chips">' + flags.join("") + '</div>' +
+          '<div class="tf-actions">' +
+            '<button class="btn btn-primary btn-sm" onclick="SP.openCve(\'' + esc(c.id) + '\',' + Number(svc.port) + ')">' + icon("eye", 14) + ' Inspect finding</button>' +
+            '<button class="btn btn-sm" onclick="SP.scrollToExploit()">' + icon("bolt", 14) + ' View exploit path</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tf-side">' +
+          '<div><div class="tf-metric"><span>Priority score</span><strong>' + esc(c.priority_score) + '/100</strong></div><div class="tf-bar"><span style="width:' + Math.min(100, Number(c.priority_score) || 0) + '%"></span></div></div>' +
+          '<div class="tf-metric"><span>Applicability</span><strong>' + esc(c.applicability) + '</strong></div>' +
+          '<div class="tf-metric"><span>KEV / EPSS</span><strong>' + (c.kev ? "KEV" : "—") + ' / ' + (c.epss ? pct(c.epss.epss) + "%" : "—") + '</strong></div>' +
+          '<div class="tf-metric"><span>Applicable modules</span><strong>' + mods.length + '</strong></div>' +
+        '</div>' +
+      '</div></section>'
+    );
+  }
+
+  function renderWorkspace(r) {
+    const svc = currentService();
+    if (!svc) return '<div class="empty">No services were fingerprinted.</div>';
+    return (
+      '<div class="section-head"><div><h2 class="section-title"><span class="idx">02</span> Services &amp; findings</h2>' +
+      '<div class="section-sub">Each finding is evaluated against the service CPE plus the OS/runtime stack. Click a row for the full assessment rationale.</div></div></div>' +
+      '<div class="workspace">' +
+        '<div class="services-panel">' + (r.host.services || []).map((s) => serviceCard(s, svc.port)).join("") + '</div>' +
+        '<div class="findings-panel" id="findings-panel">' + renderFindingsInner(svc) + '</div>' +
+      '</div>'
+    );
+  }
+
+  function serviceCard(s, activePort) {
+    const prod = (s.product || "unknown") + (s.version ? " " + s.version : "");
+    return (
+      '<button class="service-card ' + (s.port === activePort ? "active" : "") + '" onclick="SP.selectService(' + Number(s.port) + ')">' +
+        '<div class="svc-port">' + esc(s.port) + '/tcp</div>' +
+        '<div class="svc-info"><div class="svc-name">' + esc(s.service) + '</div><div class="svc-prod">' + esc(prod) + '</div>' +
+          '<div class="svc-meta"><span class="risk-pill ' + esc((s.risk_label || "none").toLowerCase()) + '">' + esc(s.risk_label || "none") + '</span>' +
+          '<span class="chip gray">' + (s.cves || []).length + ' CVEs</span><span class="chip gray">' + esc(s.confidence) + ' conf.</span></div>' +
+        '</div>' +
+      '</button>'
+    );
+  }
+
+  function filteredCves(svc) {
+    const q = state.query.trim().toLowerCase();
+    return (svc.cves || []).filter((c) => {
+      if (state.filter === "confirmed" && c.applicability !== "confirmed") return false;
+      if (state.filter === "kev" && !c.kev) return false;
+      if (state.filter === "exploitable" && !(c.exploit_modules || []).some((m) => m.type === "exploit" && (m.applicability === "applicable" || m.applicability === "likely"))) return false;
+      if (q) {
+        const hay = [c.id, c.description, c.rationale, (c.cwe || []).join(" ")].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderFindingsInner(svc) {
+    const cves = filteredCves(svc);
+    const cpes = (svc.cpes || []).map((a) => '<span class="cpe-chip"><b>' + esc(a.role) + '</b> ' + esc(a.cpe) + '</span>').join("");
+    const filters = [
+      ["all", "All", (svc.cves || []).length],
+      ["confirmed", "Confirmed", (svc.cves || []).filter((c) => c.applicability === "confirmed").length],
+      ["kev", "KEV", (svc.cves || []).filter((c) => c.kev).length],
+      ["exploitable", "Exploitable", (svc.cves || []).filter((c) => (c.exploit_modules || []).some((m) => m.type === "exploit" && (m.applicability === "applicable" || m.applicability === "likely"))).length],
+    ];
+    const rows = cves.map((c) => cveRow(c)).join("");
+    const excluded = (svc.excluded_cves || []).length ?
+      '<div class="card" style="margin-top:12px"><div class="card-head"><div><div class="card-title">Notable CVEs rejected for this service</div><div class="card-sub">Applicability assessment also proves what does not apply.</div></div><span class="chip gray">' + esc(svc.excluded_count) + ' rejected</span></div>' +
+      '<div class="excluded-list">' + svc.excluded_cves.map((ex) =>
+        '<div class="excluded-item"><span class="ex-id">' + esc(ex.id) + '</span><span><span class="chip gray">CVSS ' + esc(num(ex.cvss)) + '</span>' + (ex.kev ? ' <span class="chip red">KEV</span>' : '') + '</span><span class="ex-reason">' + esc(ex.reason) + '</span></div>').join("") + '</div></div>' : "";
+    return (
+      '<div class="svc-header"><div><h3>' + esc(svc.product) + ' ' + esc(svc.version) + ' <span style="color:var(--dim);font-weight:500">· ' + esc(svc.port) + '/tcp ' + esc(svc.service) + '</span></h3>' +
+        '<div class="sub">' + esc(svc.confidence) + ' confidence via ' + esc(svc.method) + ' · platform: ' + esc(svc.platform) + ' · risk ' + esc(svc.risk_score) + '/100</div></div>' +
+        '<span class="risk-pill ' + esc((svc.risk_label || "none").toLowerCase()) + '">' + esc(svc.risk_label || "none") + ' risk</span></div>' +
+      '<div class="stack-line">' + (cpes || '<span class="cpe-chip">No CPE stack derived — banner lacks a version</span>') + '</div>' +
+      (svc.banner ? '<div class="hint" style="margin:-6px 0 10px">Banner: <span class="mono" style="color:var(--muted)">' + esc(svc.banner) + '</span></div>' : '') +
+      ((svc.notes || []).length ? '<div class="notice" style="margin-bottom:10px"><strong>Matching note:</strong> ' + esc(svc.notes.join(" ")) + '</div>' : '') +
+      '<div class="toolbar"><div class="filters">' + filters.map(([id, label, count]) =>
+        '<button class="filter-chip ' + (state.filter === id ? "active" : "") + '" onclick="SP.setFilter(\'' + id + '\')">' + label + ' · ' + count + '</button>').join("") + '</div>' +
+        '<div class="search">' + icon("search", 13) + '<input id="cve-search" type="text" placeholder="Filter CVEs…" value="' + esc(state.query) + '" oninput="SP.setQuery(this.value)"></div></div>' +
+      '<div class="cve-list">' + (rows || '<div class="empty">No CVEs match the current filter.</div>') + '</div>' +
+      excluded
+    );
+  }
+
+  function cveRow(c) {
+    const sev = (c.severity || "UNKNOWN").toLowerCase();
+    const mods = (c.exploit_modules || []).filter((m) => m.type === "exploit" && (m.applicability === "applicable" || m.applicability === "likely"));
+    const flags = [];
+    if (c.kev) flags.push('<span class="flag kev">' + icon("flame", 10) + ' KEV</span>');
+    if (mods.length) flags.push('<span class="flag exploit">' + icon("bolt", 10) + ' Exploit</span>');
+    if ((c.exploitdb || []).length) flags.push('<span class="flag edb">EDB</span>');
+    if (c.epss) flags.push('<span class="flag">EPSS ' + pct(c.epss.epss) + '%</span>');
+    return (
+      '<button class="cve-row" onclick="SP.openCve(\'' + esc(c.id) + '\')">' +
+        '<span class="cve-id">' + esc(c.id) + '</span>' +
+        '<span class="cve-desc">' + esc(c.description) + '</span>' +
+        '<span class="cve-cvss"><span class="sev-dot ' + esc(sev) + '"></span>' + esc(num(c.cvss, "—")) + '</span>' +
+        '<span><span class="app-badge ' + esc(c.applicability) + '">' + esc(c.applicability) + '</span></span>' +
+        '<span class="priority"><span class="priority-top"><span>priority</span><strong>' + esc(c.priority_score) + '</strong></span><span class="bar"><span class="' + esc((c.priority_label || "low").toLowerCase()) + '" style="width:' + Math.min(100, Number(c.priority_score) || 0) + '%"></span></span></span>' +
+        '<span class="row-flags">' + flags.join("") + '</span>' +
+        '<span class="chev">›</span>' +
+      '</button>'
+    );
+  }
+
+  // ---------- Exploit path ----------
+  function pickModuleContext(r) {
+    const svc = currentService();
+    const findIn = (s) => {
+      const cves = (s.cves || []).slice().sort((a, b) => (b.priority_score || 0) - (a.priority_score || 0));
+      for (const c of cves) {
+        const mods = (c.exploit_modules || []).filter((m) => m.type === "exploit");
+        const preferred = mods.find((m) => (m.applicability === "applicable" || m.applicability === "likely") && m.check) ||
+                          mods.find((m) => m.applicability === "applicable" || m.applicability === "likely") || mods[0];
+        if (preferred) return { service: s, cve: c, module: preferred };
+      }
+      return null;
+    };
+    if (svc) { const hit = findIn(svc); if (hit) return hit; }
+    for (const s of (r.host.services || []).slice().sort((a, b) => (b.risk_score || 0) - (a.risk_score || 0))) {
+      const hit = findIn(s); if (hit) return hit;
+    }
+    return null;
+  }
+  function attemptFor(ctx, r) {
+    if (!ctx) return null;
+    return (r.exploitation.attempts || []).find((a) => a.module === ctx.module.fullname && a.cve === ctx.cve.id) ||
+           (r.exploitation.attempts || []).find((a) => a.cve === ctx.cve.id) || null;
+  }
+  function checkMark(stateName) {
+    if (stateName === "match" || stateName === "confirmed") return '<span class="mark ok">✓</span>';
+    if (stateName === "mismatch" || stateName === "unlikely") return '<span class="mark bad">✕</span>';
+    return '<span class="mark warn">!</span>';
+  }
+  function renderExploit(r) {
+    const ctx = pickModuleContext(r);
+    const head = '<div class="section-head"><div><h2 class="section-title"><span class="idx">03</span> Exploit path</h2>' +
+      '<div class="section-sub">The chain from confirmed CVE to applicable Metasploit module, then an opt-in, check-gated proof using a benign callback canary.</div></div>' +
+      '<span class="chip ' + (r.exploitation.simulated ? "amber" : r.exploitation.attempted ? "teal" : "gray") + '">' + esc(r.exploitation.simulated ? "Simulated proof" : (r.exploitation.attempted ? r.exploitation.status : "Not requested")) + '</span></div>';
+    if (!ctx) {
+      return head + '<div class="empty">No confirmed CVE with an applicable/likely exploit module was found. Nothing to prove.</div>';
+    }
+    const { service, cve, module } = ctx;
+    const attempt = attemptFor(ctx, r);
+    const modChecks = [
+      ["Port match", module.port_match ? "match" : "mismatch", module.port_match ? ("Port " + service.port + " matches the module port/service filter") : ("Module targets " + (module.rport || "n/a") + ", detected " + service.port)],
+      ["Platform", module.platform_match, module.platform_match === "match" ? ("Module platform: " + module.platform) : module.platform_match === "mismatch" ? ("Module: " + module.platform + " · target: " + service.platform) : ("Not proven (module: " + (module.platform || "any") + ")")],
+      ["Product hint", module.product_match, module.product_match === "match" ? "Module path/title references the detected product" : "Relies on CVE applicability"],
+      ["CVE applicability", cve.applicability, cve.rationale],
+      ["Module check()", module.check ? "match" : "unknown", module.check ? "Implements a safe check() routine" : "No reliable check() — manual review required"],
+      ["Module rank", "neutral", module.rank + " · " + module.type],
+    ];
+    const left =
+      '<div class="module-card">' +
+        '<div class="module-head"><div><div class="module-name">' + esc(module.fullname) + '</div><div class="module-title">' + esc(module.name) + '</div></div>' +
+        '<span class="app-badge ' + (module.applicability === "applicable" ? "confirmed" : "potential") + '">' + esc(module.applicability) + '</span></div>' +
+        '<div class="module-meta"><span class="chip amber">' + esc(cve.id) + '</span><span class="chip gray">port ' + esc(num(module.rport, "n/a")) + '</span><span class="chip gray">' + esc(module.platform || "any platform") + '</span><span class="chip ' + (module.check ? "teal" : "gray") + '">check() ' + (module.check ? "supported" : "not confirmed") + '</span></div>' +
+        '<div class="check-list">' + modChecks.map(([label, st, detail]) =>
+          '<div class="check-item">' + checkMark(st) + '<span><strong style="color:var(--text);font-weight:600">' + esc(label) + ':</strong> ' + esc(detail) + '</span></div>').join("") + '</div>' +
+        '<ul class="reasons">' + (module.reasons || []).map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul>' +
+        '<div class="link-row"><a class="btn btn-ghost btn-sm" href="' + safeUrl(module.module_url) + '" target="_blank" rel="noopener">' + icon("external", 13) + ' Module source</a>' +
+        '<button class="btn btn-ghost btn-sm" onclick="SP.openCve(\'' + esc(cve.id) + '\',' + Number(service.port) + ')">' + icon("eye", 13) + ' CVE rationale</button></div>' +
+      '</div>';
+    let right;
+    if (attempt) {
+      const ok = attempt.status === "succeeded";
+      const pr = attempt.proof || {};
+      const chk = attempt.check || {};
+      const cmd = pr.command || "";
+      const excerpt = (pr.output_excerpt || chk.output_excerpt || "").trim();
+      right =
+        '<div class="proof-card ' + esc(attempt.status) + '">' +
+          '<div class="proof-top"><span class="proof-status ' + esc(attempt.status) + '"><span class="dot"></span>' + esc(attempt.status.replace(/_/g, " ")) + '</span>' +
+          (attempt.simulated ? '<span class="chip amber">Simulated · no packets sent</span>' : '<span class="chip teal">Live · check-gated</span>') + '</div>' +
+          '<div class="hint" style="margin-bottom:8px">' + esc(attempt.notes) + '</div>' +
+          (chk.status ? '<div class="kv"><span>Module check()</span><span>' + esc(chk.status) + ' — ' + esc(chk.note || "") + '</span></div>' : '') +
+          (attempt.canary ? '<div class="canary">' + icon("target", 14) + ' <b>canary</b> ' + esc(attempt.canary) + '</div>' : '') +
+          (pr.callback_received ? '<div class="hint" style="color:var(--green);margin-bottom:8px">Callback received' + (pr.callback_source ? ' from ' + esc(pr.callback_source) : '') + ' — code execution confirmed by target-initiated request.</div>' : '') +
+          (cmd ? '<div class="card-sub" style="margin:8px 0 4px">Benign proof command executed on target</div><pre class="code-block">' + esc(cmd) + '</pre>' : '') +
+          (excerpt ? '<div class="card-sub" style="margin:10px 0 4px">Module output excerpt</div><pre class="code-block">' + esc(excerpt) + '</pre>' : '') +
+        '</div>';
+    } else {
+      right =
+        '<div class="proof-card">' +
+          '<div class="proof-top"><span class="proof-status not_attempted"><span class="dot"></span>not attempted</span><span class="chip gray">Opt-in stage</span></div>' +
+          '<div class="hint" style="margin-bottom:10px">No proof was requested for this report. Proof mode only runs when the operator passes <code>--exploit --exploit-cve ' + esc(cve.id) + '</code> against an authorized target, and only after the module\'s <code>check()</code> reports the target as vulnerable.</div>' +
+          '<div class="card-sub" style="margin:8px 0 4px">Command that would run (after authorization + check gate)</div>' +
+          '<pre class="code-block">scopeproof scan ' + esc(r.target.input || r.target.ip) + ' --authorized --os-hint "' + esc(r.host.os_hint || "…") + '" --exploit --exploit-cve ' + esc(cve.id) + '</pre>' +
+          '<div class="card-sub" style="margin:10px 0 4px">Inspect the generated Metasploit resource script in the JSON report</div>' +
+        '</div>';
+    }
+    const gates =
+      '<div class="card" style="margin-top:12px"><div class="card-title">Safety gates in proof mode</div><div class="gates">' +
+        ["Explicit authorization attestation and single-host scope validation before any packet is sent.",
+         "Exploitation is opt-in and requires an explicit CVE; it never runs automatically during a scan.",
+         "A definitive vulnerable check() result is required; patched, inconclusive, or check-less modules are skipped.",
+         "Proof is a benign callback canary (code execution proof) — no reverse shell, persistence, lateral movement, or data exfiltration."].map((g) =>
+          '<div class="gate">' + icon("check", 14) + '<span>' + esc(g) + '</span></div>').join("") + '</div></div>';
+    return head + '<div class="exploit-grid"><div>' + left + gates + '</div><div>' + right + '</div></div>';
+  }
+
+  // ---------- Sources ----------
+  function renderSources(r) {
+    const rows = (r.sources || []).map((s) =>
+      '<tr><td>' + esc(s.name) + '</td><td><span class="src-status ' + esc(s.status || "") + '">' + esc(s.status || "") + '</span></td><td>' + esc(s.detail || "") + '</td></tr>').join("");
+    return (
+      '<section class="section" id="sources-section">' +
+        '<div class="section-head"><div><h2 class="section-title"><span class="idx">04</span> Sources &amp; limitations</h2>' +
+        '<div class="section-sub">Provenance for every match, plus the caveats that keep the findings honest.</div></div></div>' +
+        '<div class="card"><table class="sources-table"><thead><tr><th>Source</th><th>Status</th><th>Detail</th></tr></thead><tbody>' + (rows || '<tr><td colspan="3">No source metadata recorded.</td></tr>') + '</tbody></table></div>' +
+        ((r.warnings || []).length ? '<div class="card"><div class="card-title" style="margin-bottom:8px">Notes and limitations</div><ul class="notes-list">' + r.warnings.map((w) => '<li>' + esc(w) + '</li>').join("") + '</ul></div>' : "") +
+        '<div class="notice" style="margin-top:12px"><strong>Authorized testing only.</strong> ' + esc(r.legal_notice || "") + '</div>' +
+      '</section>'
+    );
+  }
+
+  // ---------- Drawer ----------
+  function renderDrawer() {
+    const root = $("#drawer-root");
+    if (!root) return;
+    if (!state.cveId) { root.innerHTML = ""; document.body.style.overflow = ""; return; }
+    const hit = findCve(state.cveId, state.servicePort) || findCve(state.cveId);
+    if (!hit) { state.cveId = null; root.innerHTML = ""; return; }
+    const c = hit.cve, svc = hit.service;
+    const mods = c.exploit_modules || [];
+    const edb = c.exploitdb || [];
+    const refs = c.references || [];
+    const sev = (c.severity || "UNKNOWN").toLowerCase();
+    const kev = c.kev;
+    const html =
+      '<div class="drawer-backdrop" onclick="if(event.target===this)SP.closeDrawer()"><aside class="drawer" role="dialog" aria-modal="true" aria-label="' + esc(c.id) + ' details">' +
+        '<div class="drawer-head"><div><h3>' + esc(c.id) + '</h3><div class="sub"><span class="sev-dot ' + esc(sev) + '"></span>' + esc(c.severity || "UNKNOWN") + ' · CVSS ' + esc(num(c.cvss)) + ' · port ' + esc(svc.port) + ' ' + esc(svc.product) + ' ' + esc(svc.version) + '</div></div>' +
+        '<button class="drawer-close" onclick="SP.closeDrawer()" aria-label="Close">' + icon("x", 16) + '</button></div>' +
+        '<div class="drawer-body">' +
+          '<p>' + esc(c.description) + '</p>' +
+          '<div class="chips">' +
+            '<span class="app-badge ' + esc(c.applicability) + '">' + esc(c.applicability) + ' applicability</span>' +
+            '<span class="chip ' + (c.priority_label === "critical" ? "red" : c.priority_label === "high" ? "amber" : "gray") + '">priority ' + esc(c.priority_score) + '/100</span>' +
+            (kev ? '<span class="chip red">' + icon("flame", 11) + ' CISA KEV</span>' : '') +
+            (c.epss ? '<span class="chip amber">EPSS ' + pct(c.epss.epss) + '%</span>' : '') +
+            '<span class="chip gray">' + esc(c.via === "service" ? "direct service match" : "stack/context match") + '</span>' +
+          '</div>' +
+          '<div class="detail-grid">' +
+            detail("CVSS", num(c.cvss) + (c.severity ? " " + c.severity : "")) +
+            detail("Attack vector", c.attack_vector || "—") +
+            detail("Priority", c.priority_score + "/100 · " + c.priority_label) +
+            detail("Published", c.published || "—") +
+            detail("EPSS", c.epss ? (pct(c.epss.epss) + "% · " + pct(c.epss.percentile) + "th pct · " + (c.epss.date || "")) : "—") +
+            detail("CWE", (c.cwe || []).join(", ") || "—") +
+          '</div>' +
+          '<h4>Why this applies</h4><p>' + esc(c.rationale) + '</p>' +
+          ((c.risk_factors || []).length ? '<div class="chips">' + c.risk_factors.map((f) => '<span class="chip gray">' + esc(f) + '</span>').join("") + '</div>' : '') +
+          ((c.matched_cpes || []).length ? '<h4>Matched CPEs</h4><div class="stack-line">' + c.matched_cpes.map((x) => '<span class="cpe-chip">' + esc(x) + '</span>').join("") + '</div>' : '') +
+          (kev ? '<h4>CISA KEV record</h4><div class="kv-list">' +
+            '<div class="kv"><span>Vulnerability</span><span>' + esc(kev.name || "—") + '</span></div>' +
+            '<div class="kv"><span>Vendor / product</span><span>' + esc((kev.vendor || "") + " / " + (kev.product || "")) + '</span></div>' +
+            '<div class="kv"><span>Date added</span><span>' + esc(kev.date_added || "—") + '</span></div>' +
+            '<div class="kv"><span>Due date</span><span>' + esc(kev.due_date || "—") + '</span></div>' +
+            '<div class="kv"><span>Known ransomware use</span><span>' + esc(kev.ransomware || "Unknown") + '</span></div></div>' : '') +
+          '<h4>Exploit modules (' + mods.length + ')</h4>' +
+          (mods.length ? mods.map((m) =>
+            '<div class="module-card"><div class="module-head"><div><div class="module-name">' + esc(m.fullname) + '</div><div class="module-title">' + esc(m.name) + '</div></div>' +
+            '<span class="app-badge ' + (m.applicability === "applicable" || m.applicability === "likely" ? "confirmed" : "potential") + '">' + esc(m.type) + ' · ' + esc(m.applicability) + '</span></div>' +
+            '<div class="module-meta"><span class="chip gray">rank ' + esc(m.rank) + '</span><span class="chip gray">port ' + esc(num(m.rport, "n/a")) + '</span><span class="chip gray">' + esc(m.platform || "any") + '</span><span class="chip ' + (m.check ? "teal" : "gray") + '">check ' + (m.check ? "yes" : "no") + '</span>' +
+            '<span class="chip gray">port_match ' + esc(String(m.port_match)) + '</span><span class="chip gray">platform ' + esc(m.platform_match) + '</span><span class="chip gray">product ' + esc(m.product_match) + '</span></div>' +
+            '<ul class="reasons">' + (m.reasons || []).map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul>' +
+            '<div class="link-row"><a class="btn btn-ghost btn-sm" href="' + safeUrl(m.module_url) + '" target="_blank" rel="noopener">' + icon("external", 13) + ' Module source</a></div></div>').join("")
+            : '<div class="empty">No Metasploit module references this CVE in the loaded metadata.</div>') +
+          (edb.length ? '<h4>Exploit-DB entries (' + edb.length + ')</h4><div class="kv-list">' + edb.map((e) =>
+            '<div class="kv"><span>EDB-' + esc(e.id) + ' · ' + esc(e.type) + ' · ' + esc(e.platform || "n/a") + '</span><span><a href="' + safeUrl(e.url) + '" target="_blank" rel="noopener">' + esc(e.description) + '</a></span></div>').join("") + '</div>' : '') +
+          '<h4>References</h4><div class="link-row"><a class="btn btn-ghost btn-sm" href="' + nvdUrl(c.id) + '" target="_blank" rel="noopener">' + icon("external", 13) + ' NVD entry</a>' +
+          refs.slice(0, 6).map((ref) => '<a class="btn btn-ghost btn-sm" href="' + safeUrl(ref.url || ref) + '" target="_blank" rel="noopener">' + icon("link", 13) + ' ' + esc(hostOf(ref.url || ref)) + '</a>').join("") + '</div>' +
+        '</div>' +
+      '</aside></div>';
+    root.innerHTML = html;
+    document.body.style.overflow = "hidden";
+  }
+  function detail(k, v) { return '<div class="detail-item"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>'; }
+  function hostOf(url) { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return "reference"; } }
+
+  function renderLoading() {
+    return '<div class="loading-overlay"><div class="loading-box"><div class="spinner"></div><div class="loading-title">' + esc(state.loadingTitle || "Working…") + '</div><div class="loading-sub">' + esc(state.loadingSub || "") + '</div></div></div>';
+  }
+  function setLoading(on, title, sub) {
+    state.loading = !!on; state.loadingTitle = title || ""; state.loadingSub = sub || "";
+    let el = $(".loading-overlay");
+    if (on) {
+      if (!el) { const d = document.createElement("div"); d.innerHTML = renderLoading(); document.body.appendChild(d.firstChild); }
+      else { el.querySelector(".loading-title").textContent = state.loadingTitle; el.querySelector(".loading-sub").textContent = state.loadingSub; }
+    } else {
+      // A render() while loading can place a second overlay inside #app; remove all of them.
+      document.querySelectorAll(".loading-overlay").forEach((node) => node.remove());
+    }
+  }
+
+  // ---------- Actions ----------
+  function setReport(report, keepPort) {
+    if (!report || !report.host || !Array.isArray(report.host.services)) throw new Error("Report JSON is missing host.services");
+    state.report = report;
+    const svcs = report.host.services;
+    if (!keepPort || !svcs.some((s) => s.port === state.servicePort)) {
+      const top = topService(report);
+      state.servicePort = top ? top.port : (svcs[0] ? svcs[0].port : null);
+    }
+    state.cveId = null; state.filter = "all"; state.query = ""; state.error = "";
+    render();
+  }
+  function refreshFindings() {
+    const panel = $("#findings-panel");
+    const svc = currentService();
+    if (panel && svc) panel.innerHTML = renderFindingsInner(svc);
+  }
+  function refreshServices() {
+    const r = state.report, svc = currentService();
+    document.querySelectorAll(".service-card").forEach((el) => el.classList.remove("active"));
+    document.querySelectorAll(".services-panel .service-card").forEach((el) => { if (el.getAttribute("onclick").includes("(" + svc.port + ")")) el.classList.add("active"); });
+  }
+  function render() {
+    if (!state.report) { $("#app").innerHTML = '<div class="boot">Loading ScopeProof…</div>'; return; }
+    $("#app").innerHTML = renderShell(state.report);
+    if (state.cveId) renderDrawer();
+  }
+
+  window.SP = {
+    selectService(port) { state.servicePort = Number(port); state.cveId = null; state.filter = "all"; state.query = ""; render(); },
+    setFilter(f) { state.filter = f; refreshFindings(); },
+    setQuery(q) { state.query = q; refreshFindings(); const el = $("#cve-search"); if (el) { el.focus(); el.setSelectionRange(q.length, q.length); } },
+    openCve(id, port) { if (port) state.servicePort = Number(port); state.cveId = id; renderDrawer(); },
+    closeDrawer() { state.cveId = null; const root = $("#drawer-root"); if (root) root.innerHTML = ""; document.body.style.overflow = ""; },
+    scrollToExploit() { const el = $("#exploit-section"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); },
+    print() { window.print(); },
+    downloadJson() {
+      if (!state.report) return;
+      const blob = new Blob([JSON.stringify(state.report, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (state.report.scan_id || "scopeproof-report") + ".json";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    },
+    loadFile(event) {
+      const file = event.target.files && event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { try { setReport(JSON.parse(String(reader.result))); } catch (err) { state.error = "Could not load report: " + err.message; render(); } };
+      reader.readAsText(file); event.target.value = "";
+    },
+    async runDemo(scenario) {
+      if (STATIC) return;
+      state.scenario = scenario; setLoading(true, "Running simulated scenario…", "Loading bundled fixture and evaluating stack-aware CPE configurations. No packets are sent.");
+      try {
+        const res = await fetch("/api/demo?scenario=" + encodeURIComponent(scenario), { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+        setReport(data, false);
+      } catch (err) { state.error = "Demo failed: " + err.message; render(); }
+      finally { setLoading(false); }
+    },
+    async runScan(event) {
+      event.preventDefault(); if (STATIC) return;
+      const form = event.target;
+      const target = form.target.value.trim();
+      const authorized = form.authorized.checked;
+      if (!authorized) { alert("Please confirm you are authorized to test this target before running a live scan."); return; }
+      if (!target) { alert("Enter a single host or IP address."); return; }
+      const payload = { target, ports: form.ports.value.trim() || "top100", os_hint: form.os_hint.value.trim() || null, offline: form.offline.checked, authorized: true, timeout: 1.5, workers: 200 };
+      setLoading(true, "Scanning " + target + "…", "Port discovery, fingerprinting, then NVD/KEV/EPSS/Metasploit/Exploit-DB correlation. First live run may take 30–60s; keep this tab open.");
+      try {
+        const res = await fetch("/api/scan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+        setReport(data, false);
+      } catch (err) { state.error = err.message; alert("Scan failed: " + err.message); }
+      finally { setLoading(false); }
+    },
+  };
+
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") window.SP.closeDrawer(); });
+
+  async function init() {
+    if (STATIC) {
+      document.body.classList.add("static-report");
+      setReport(window.__SCOPEPROOF_REPORT__, false);
+      return;
+    }
+    try {
+      const res = await fetch("/api/scenarios", { cache: "no-store" });
+      if (res.ok) { const data = await res.json(); state.scenarios = data.scenarios || []; }
+    } catch (e) { /* fall back to hard-coded scenario buttons */ }
+    const first = state.scenarios.length ? state.scenarios[0].id : "nemesiis";
+    await window.SP.runDemo(first);
+  }
+  init();
+})();
+</script>
+</body>
+</html>

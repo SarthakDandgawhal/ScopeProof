@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scopeproof"
+version = "1.0.0"
+description = "Authorized single-host recon, multi-source CVE correlation, stack-aware exploit matching, and check-gated proof of execution."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ScopeProof contributors" }]
+keywords = ["security", "reconnaissance", "vulnerability-management", "nvd", "cisa-kev", "epss", "metasploit", "exploitdb", "portfolio"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+scopeproof = "scopeproof.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["scopeproof*"]
+
+[tool.setuptools.package-data]
+scopeproof = [
+  "data/*.json",
+  "data/*.json.gz",
+  "data/demo/*.json",
+  "gui/*.html",
+  "gui/*.css",
+  "gui/*.js",
+]
